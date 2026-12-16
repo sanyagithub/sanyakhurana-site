@@ -286,7 +286,7 @@ page({
   body: `${head("Build with me", "Bring a real problem. We work out what is worth building, then build the smallest version that proves it.")}
 <section class="band"><h2>What I take on</h2>${list(live(c.services))}</section>
 ${projects.length ? `<section class="band"><h2>Work</h2>${list(projects)}</section>` : ""}
-<section class="band"><h2>Where I learned the craft</h2><p class="intro">${esc(c.adobe.intro)}</p>${list(live(c.adobe.work))}<p>${esc(c.adobe.growth)} ${ext("adobeStory", "Adobe's own account")}</p><h3>Then, product</h3><p>${esc(c.adobe.after)}</p><p><a class="button" href="/work-with-me/?about=build">Tell me about your project</a></p></section>`,
+<section class="band"><h2>Where I learned the craft</h2><p class="intro">${esc(c.adobe.intro)}</p>${list(live(c.adobe.work))}<p>${esc(c.adobe.growth)} ${ext("adobeStory", "Adobe's own account")}</p><h3>Then, product</h3><p>${esc(c.adobe.after)}</p><h3>What I build with</h3><p>${esc(c.adobe.stack)}</p><p><a class="button" href="/work-with-me/?about=build">Tell me about your project</a></p></section>`,
 });
 
 const workshops = live(c.workshops);

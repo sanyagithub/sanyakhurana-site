@@ -230,8 +230,8 @@
   "research": [
     {
       "title": "What I am researching now",
-      "text": "Add your question in your own words: meter, poetry, or both.",
-      "status": "pending"
+      "text": "Poetcraft treats the scansion of a line as a probability distribution over possible readings, rather than a single fixed label. With Annie Finch I built a dataset with expert annotations. I am now developing a model that combines BiLSTM-CRF and DeBERTa, with publication planned at NLP4DH or DH 2027.",
+      "status": "confirmed"
     },
     {
       "title": "Findings and writing",
@@ -318,6 +318,7 @@
       }
     ],
     "growth": "Intern in 2016. Full time in 2017 as Member of Technical Staff 1, and promoted to MTS 2 the same year. Computer Scientist 1 in January 2020: promoted twice in three years.",
-    "after": "After Adobe I trained in product management with Upraised, then joined Atlan as a product management intern. I build with both in mind: what to make, and how to make it."
+    "after": "After Adobe I trained in product management on Upraised's programme (April to September 2022), then worked as an Associate Product Management Intern at Atlan, a metadata platform for data teams (October 2022 to March 2023). Since August 2024 I run a one-person product studio, taking ideas from a blank repository to a working product.",
+    "stack": "Node.js, Express, React, Java and Spring Boot, REST APIs, and cloud infrastructure on AWS, Azure and Google Cloud."
   }
 }

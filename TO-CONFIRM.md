@@ -37,7 +37,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 
 ## Research, app and countries
 - [ ] The iPhone app: name, what it does, release date, and whether it is Poetcraft or something else.
-- [ ] Your research question in your own words, and anything you can show.
+- [x] Research question: taken from her LinkedIn summary and Poetcraft entry (16 December 2026). Check the wording on the Research page.
 - [ ] Do you work remotely with teams in the UK, Germany and Europe? If yes: mark that question confirmed and set `areaServed`.
 - [ ] GitHub, Substack and App Store links (`content/site.json`).
 - [ ] Who owns sanyakhurana.com (GoDaddy sign-in)? Its email was never used, so the old records can be replaced.
@@ -50,7 +50,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 - Praise from Annie Finch (ask for two lines she approves).
 - Adobe: added 16 December 2026 from Sanya's account (intern 2016, MTS 1 and MTS 2 in 2017, Computer Scientist 1 in January 2020, and six pieces of work on the Build page). Still to send:
   - Left Adobe in 2022; the Microsoft tool was Power Automate (confirmed 16 December 2026).
-  - [ ] Product management: which year for Upraised and for the Atlan internship? And which Upraised projects (on LinkedIn) should the site show?
+  - Upraised April to September 2022; Atlan October 2022 to March 2023 (from her LinkedIn PDF, 16 December 2026).
   - [ ] Is the AI invoice project all right to mention publicly? The internal Python app is described without its name.
   - "One of the fastest-growing employees of my batch" is left out for lack of proof; "promoted twice in three years" says it with facts.
 
