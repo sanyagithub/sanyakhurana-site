@@ -302,10 +302,10 @@ ${workshops.length ? `<section class="band"><h2>Groups and classes</h2>${list(wo
 
 page({
   path: "/story/", title: "Story", seo: "A woman coder's story: Adobe to Lean In India", crumb: "Story",
-  description: "How Sanya Khurana went from a Grace Hopper scholarship to Adobe, Lean In India, a TEDx talk and Poetcraft.",
+  description: "How Sanya Khurana went from a Grace Hopper India scholarship to Adobe, Lean In India, a TEDx talk and Poetcraft.",
   body: `${head("Story", "A girl who loved maths and code was told they weren't for her. She kept going, and started making room for others.")}
 <section class="prose">
-<p>While studying for a Master of Computer Applications at Indira Gandhi Delhi Technical University for Women, Sanya received a scholarship to the Grace Hopper Celebration. A meeting there led to an internship at Adobe in Noida, and then a developer's job on the Adobe Sign team.</p>
+<p>While studying for a Master of Computer Applications at Indira Gandhi Delhi Technical University for Women, Sanya received a scholarship to GHCI, the Grace Hopper Celebration India, in 2015. A meeting there led to an internship at Adobe in Noida, and then a developer's job on the Adobe Sign team.</p>
 <p>In 2014 her father gave her Sheryl Sandberg's book <i>Lean In</i>. It led her to start a circle on campus, and then to co-found Lean In India, an independent organisation affiliated with LeanIn.Org, so that women could start circles of their own.</p>
 <p>She writes, speaks and sings Hindustani classical music. Today she is building Poetcraft with the poet Annie Finch, and is co-director of the ${ext("poetryWitch", "Poetry Witch community")}.</p>
 </section>

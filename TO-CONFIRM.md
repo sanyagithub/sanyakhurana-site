@@ -24,7 +24,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 
 ## Confirmed 16 December 2026, now on the site
 - Two scholarships: GHCI (Grace Hopper Celebration India), 2015; and Facebook's scholarship to GHC (Grace Hopper Celebration) in Texas, 2016.
-- [ ] Which of the two led to the Adobe internship in Noida? The Story page says "a scholarship to the Grace Hopper Celebration"; the record names neither.
+- GHCI 2015 is the one that led to the Adobe internship in Noida (confirmed 16 December 2026).
 - Invited to the Lean In Network Leaders Conference in Palo Alto in 2016, 2017 and 2023, and met Sheryl Sandberg each time.
 - [ ] Any link for the Facebook scholarship and the 2023 conference? Both are shown without one.
 
