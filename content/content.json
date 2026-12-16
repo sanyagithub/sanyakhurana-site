@@ -243,7 +243,7 @@
     {
       "id": "code",
       "title": "Code",
-      "text": "Full-stack developer at Adobe, from intern to Computer Scientist: Adobe Sign and Document Cloud, Azure, and early AI work.",
+      "text": "Six years at Adobe, from intern to Computer Scientist: Adobe Sign and Document Cloud, Azure, and early AI work.",
       "link": "adobeStory",
       "linkText": "Adobe’s account"
     },
@@ -284,7 +284,7 @@
     }
   ],
   "adobe": {
-    "intro": "At Adobe I went from intern to Computer Scientist, working as a full-stack developer across infrastructure, back end and front end, and on my first AI work.",
+    "intro": "Six years at Adobe, from 2016 to 2022: from intern to Computer Scientist, as a full-stack developer across infrastructure, back end and front end, and on my first AI work.",
     "work": [
       {
         "title": "Adobe Sign on Microsoft Azure",
@@ -307,8 +307,8 @@
         "status": "confirmed"
       },
       {
-        "title": "Adobe's PDF tools inside a Microsoft workflow tool",
-        "text": "Building parts of the Adobe Document Cloud SDK into a Microsoft document workflow tool, where the Extract SDK found real use.",
+        "title": "Adobe's PDF tools inside Microsoft Power Automate",
+        "text": "Building parts of the Adobe Document Cloud SDK into Power Automate, Microsoft's workflow tool, where the Extract SDK found real use.",
         "status": "confirmed"
       },
       {
@@ -317,6 +317,7 @@
         "status": "confirmed"
       }
     ],
-    "growth": "Intern in 2016. Full time in 2017 as Member of Technical Staff 1, and promoted to MTS 2 the same year. Computer Scientist 1 in January 2020: promoted twice in three years."
+    "growth": "Intern in 2016. Full time in 2017 as Member of Technical Staff 1, and promoted to MTS 2 the same year. Computer Scientist 1 in January 2020: promoted twice in three years.",
+    "after": "After Adobe I trained in product management with Upraised, then joined Atlan as a product management intern. I build with both in mind: what to make, and how to make it."
   }
 }

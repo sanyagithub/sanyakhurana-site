@@ -286,7 +286,7 @@ page({
   body: `${head("Build with me", "Bring a real problem. We work out what is worth building, then build the smallest version that proves it.")}
 <section class="band"><h2>What I take on</h2>${list(live(c.services))}</section>
 ${projects.length ? `<section class="band"><h2>Work</h2>${list(projects)}</section>` : ""}
-<section class="band"><h2>Where I learned the craft</h2><p class="intro">${esc(c.adobe.intro)}</p>${list(live(c.adobe.work))}<p>${esc(c.adobe.growth)} ${ext("adobeStory", "Adobe's own account")}</p><p><a class="button" href="/work-with-me/?about=build">Tell me about your project</a></p></section>`,
+<section class="band"><h2>Where I learned the craft</h2><p class="intro">${esc(c.adobe.intro)}</p>${list(live(c.adobe.work))}<p>${esc(c.adobe.growth)} ${ext("adobeStory", "Adobe's own account")}</p><h3>Then, product</h3><p>${esc(c.adobe.after)}</p><p><a class="button" href="/work-with-me/?about=build">Tell me about your project</a></p></section>`,
 });
 
 const workshops = live(c.workshops);
@@ -305,7 +305,7 @@ page({
   description: "How Sanya Khurana went from a Grace Hopper India scholarship to Adobe, Lean In India, a TEDx talk and Poetcraft.",
   body: `${head("Story", "A girl who loved maths and code was told they weren't for her. She kept going, and started making room for others.")}
 <section class="prose">
-<p>While studying for a Master of Computer Applications at Indira Gandhi Delhi Technical University for Women, Sanya received a scholarship to GHCI, the Grace Hopper Celebration India, in 2015. A meeting there led to an internship at Adobe in Noida in 2016, and a full-time job there in 2017. Working on Adobe Sign and Document Cloud, she was promoted twice in three years, to Computer Scientist in 2020.</p>
+<p>While studying for a Master of Computer Applications at Indira Gandhi Delhi Technical University for Women, Sanya received a scholarship to GHCI, the Grace Hopper Celebration India, in 2015. A meeting there led to an internship at Adobe in Noida in 2016, and a full-time job there in 2017. Working on Adobe Sign and Document Cloud, she was promoted twice in three years, to Computer Scientist in 2020. She left Adobe in 2022, trained in product management with Upraised, and then interned as a product manager at Atlan.</p>
 <p>In 2014 her father gave her Sheryl Sandberg's book <i>Lean In</i>. It led her to start a circle on campus, and then to co-found Lean In India, an independent organisation affiliated with LeanIn.Org, so that women could start circles of their own.</p>
 <p>She writes, speaks and sings Hindustani classical music. Today she is building Poetcraft with the poet Annie Finch, and is co-director of the ${ext("poetryWitch", "Poetry Witch community")}.</p>
 </section>
