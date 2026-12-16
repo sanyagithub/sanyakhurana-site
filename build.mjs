@@ -119,7 +119,7 @@ const person = {
   url: abs("/"),
   jobTitle: ["Software developer", "Author", "Fractional CTO"],
   address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
-  description: "Woman software developer, author and mentor in Delhi. Former Adobe engineer.",
+  description: "Woman software developer, author and mentor in Delhi NCR. Former Adobe engineer.",
   sameAs: ["linkedin", "topmate", "goodreads", "amazon", "github", "substack"].map((k) => site.links[k]).filter(Boolean),
   knowsAbout: ["Software development", "Technical leadership", "Poetry meter and scansion", "Computational poetics", "Women in technology", "Mentoring"],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Indira Gandhi Delhi Technical University for Women" },
@@ -237,7 +237,7 @@ const record = `<ol class="record">${recordYears.map((y) =>
 
 page({
   path: "/", title: "Home",
-  description: "Sanya Khurana is a woman software developer, author and mentor in Delhi: former Adobe engineer, Lean In India co-founder, TEDx speaker, building Poetcraft.",
+  description: "Sanya Khurana is a woman software developer, author and mentor in Delhi NCR: former Adobe engineer, Lean In India co-founder, TEDx speaker, building Poetcraft.",
   ld: [
     { "@type": "ProfilePage", url: abs("/"), mainEntity: { "@id": abs("/#sanya") } },
     { "@type": "FAQPage", mainEntity: live(c.faq).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },

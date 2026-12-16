@@ -69,3 +69,9 @@ Ask Sanya:
 - The dated archive entries added today, one by one.
 - Did she write the short film "The Butterfly Effect" (IMDb)? Is the song "Brand Wargi" (2022) hers? Both are left off.
 - Dark Clouds year, the 2017 summit, the Sunshine Festival panel (still hidden).
+
+## Settled 16 December 2026
+- Adobe titles: SDE 1 (June 2017, then called MTS 1), SDE 2 (July 2018), Computer Scientist (January 2020 to April 2022).
+- Lean In India: 4,000 members in 2019 (YourStory), later 10,000. "Co-founded" kept, as in the interviews.
+- The Palo Alto conference was the Regional Leaders Conference in 2016; it is now the Network Leaders Conference.
+- Location shown as Delhi NCR.

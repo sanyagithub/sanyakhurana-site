@@ -1,6 +1,6 @@
 ---
 title: Über mich
-summary: Softwareentwicklerin, Autorin und Mentorin aus Delhi.
+summary: Softwareentwicklerin, Autorin und Mentorin aus Delhi NCR.
 lang: de
 translates: /story/
 draft: true

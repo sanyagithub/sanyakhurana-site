@@ -7,7 +7,7 @@ draft: true
 
 [Sanya: Draft. Check every line, answer each bracketed note, delete the notes, then set draft: false.]
 
-I am a software developer based in Delhi, formerly a Computer Scientist at Adobe, where I worked on Adobe Sign and Document Cloud. This page is for teams deciding whether to ask me.
+I am a software developer based in Delhi NCR, formerly a Computer Scientist at Adobe, where I worked on Adobe Sign and Document Cloud. This page is for teams deciding whether to ask me.
 
 ## What you can ask for
 
