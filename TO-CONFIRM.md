@@ -48,7 +48,11 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 - Winning a hackathon.
 - Personal connections with Susan Cain or others. (Meeting Sheryl Sandberg at the Lean In Network Leaders Conference in 2016, 2017 and 2023: confirmed by Sanya, 16 December 2026, and now on the site.)
 - Praise from Annie Finch (ask for two lines she approves).
-- Years at Adobe specifically (send start and end years).
+- Adobe: added 16 December 2026 from Sanya's account (intern 2016, MTS 1 and MTS 2 in 2017, Computer Scientist 1 in January 2020, and six pieces of work on the Build page). Still to send:
+  - [ ] The year you left Adobe.
+  - [ ] The Microsoft document workflow tool's name (it started with P: Power Automate?).
+  - [ ] Is the AI invoice project all right to mention publicly? The internal Python app is described without its name.
+  - "One of the fastest-growing employees of my batch" is left out for lack of proof; "promoted twice in three years" says it with facts.
 
 ## Please send
 - Photos, testimonials with permission, project details, the email address for enquiries.

@@ -243,7 +243,7 @@
     {
       "id": "code",
       "title": "Code",
-      "text": "Developer on the Adobe Sign team at Adobe.",
+      "text": "Full-stack developer at Adobe, from intern to Computer Scientist: Adobe Sign and Document Cloud, Azure, and early AI work.",
       "link": "adobeStory",
       "linkText": "Adobe’s account"
     },
@@ -282,5 +282,41 @@
       "link": "topmate",
       "linkText": "Times on Topmate"
     }
-  ]
+  ],
+  "adobe": {
+    "intro": "At Adobe I went from intern to Computer Scientist, working as a full-stack developer across infrastructure, back end and front end, and on my first AI work.",
+    "work": [
+      {
+        "title": "Adobe Sign on Microsoft Azure",
+        "text": "Adobe Sign was getting a new shard on Azure, and every microservice had to connect to it. I was on the team that built the tool that created stateful services in Azure for all of them.",
+        "status": "confirmed"
+      },
+      {
+        "title": "A live app moved to Java and Azure",
+        "text": "We rewrote an internal Python app in Java, moved it to Azure, and made sure no customer was affected during the switch.",
+        "status": "confirmed"
+      },
+      {
+        "title": "Document Cloud services, rebuilt in Java",
+        "text": "Moving services from Python to Java meant a new structure for each one, not only a new language.",
+        "status": "confirmed"
+      },
+      {
+        "title": "Reading invoices with AI",
+        "text": "A project to read invoices and identify what each part of them is.",
+        "status": "confirmed"
+      },
+      {
+        "title": "Adobe's PDF tools inside a Microsoft workflow tool",
+        "text": "Building parts of the Adobe Document Cloud SDK into a Microsoft document workflow tool, where the Extract SDK found real use.",
+        "status": "confirmed"
+      },
+      {
+        "title": "Mentoring an intern",
+        "text": "In 2019 I mentored an intern on the team.",
+        "status": "confirmed"
+      }
+    ],
+    "growth": "Intern in 2016. Full time in 2017 as Member of Technical Staff 1, and promoted to MTS 2 the same year. Computer Scientist 1 in January 2020: promoted twice in three years."
+  }
 }
