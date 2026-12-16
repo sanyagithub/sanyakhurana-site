@@ -1,0 +1,19 @@
+---
+title: Über mich
+summary: Softwareentwicklerin, Autorin und Mentorin aus Delhi.
+lang: de
+translates: /story/
+draft: true
+---
+
+[Sanya: Entwurf. Bitte jeden Satz prüfen, in Ihren eigenen Worten ändern und diese Zeile löschen.]
+
+Während meines Masterstudiums in Informatik (MCA) an der Indira Gandhi Delhi Technical University for Women bekam ich ein Stipendium für die Grace Hopper Celebration. Eine Begegnung dort führte zu einem Praktikum bei Adobe in Noida und danach zu einer Stelle als Entwicklerin im Team von Adobe Sign.
+
+2014 gab mir mein Vater Sheryl Sandbergs Buch *Lean In*. Ich gründete einen Kreis an der Universität und später Lean In India mit, eine unabhängige Organisation, die mit LeanIn.Org verbunden ist, damit Frauen eigene Kreise gründen können.
+
+## Code, Verse und Musik
+
+Ich schreibe, halte Vorträge und singe klassische hindustanische Musik. Gemeinsam mit der Dichterin Annie Finch baue ich Poetcraft, eine App zum Versmaß, die noch in Entwicklung ist.
+
+Wie wir zusammenarbeiten können, steht auf der Seite [Zusammenarbeit](/de/zusammenarbeit/).

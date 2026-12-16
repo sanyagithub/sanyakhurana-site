@@ -1,0 +1,114 @@
+# sanyakhurana.com
+
+A small static site with one Cloudflare Worker for the enquiry form. No packages to install.
+
+```bash
+node build.mjs
+```
+
+builds the public site into `dist/`.
+
+```bash
+node build.mjs --preview
+```
+
+builds `dist-preview/` with unconfirmed items and draft posts, clearly marked.
+
+```bash
+node test.mjs
+```
+
+runs the checks. Run it before every deploy.
+
+## Changing things
+
+| To change | Edit |
+|---|---|
+| Any wording, services, books, timeline, questions | `content/content.json` |
+| Links, photo, analytics, domain, launch switch | `content/site.json` |
+| Blog posts | `content/posts/*.md` |
+| Colours and type | the variables at the top of `assets/styles.css` |
+| Feather and flowers | `tools/art.mjs`, then run it with `node` |
+
+- Contact: `form: false` shows email and LinkedIn buttons (`contactEmail`; empty it to show LinkedIn only). Set `form: true` only after storage or email is set up.
+- `launch: false` and `approved: false` hide the site from search engines.
+- An item marked `"status": "pending"` is hidden from the public site. Change it to `"confirmed"` when it is true and you are happy to say it publicly.
+- A post is public only with `draft: false`. The build refuses to publish a post that still has a `[Sanya: ...]` note.
+- Photo: put the file in `assets/`, then set `"photo": "/assets/your-file.jpg"`.
+- Testimonials: add `{ "quote": "...", "by": "name, role" }` to `testimonials`, only with that person's written permission.
+- The headline's syllables and stresses are in `hero.words`: `[text, stressed, ends a foot]`. If you change the line, scan it again, and redraw the share image with `tools/og.py`.
+
+## Your own pages, and writing in German
+
+Copy `content/page-template.md` into `content/pages/` and name it like the address you want: `speaking.md` becomes `/speaking/`. The footer links to it once `draft: false`.
+
+- German: add `lang: de`. The page then lives under `/de/`, with German buttons, dates and cookie question. Journal posts take `lang: de` too.
+- If a German page is the translation of an English one, add `translates: /story/` (or another main page) so search engines show each reader the right one.
+- The section menu, the contact form and the privacy page are in English for now.
+- Please check the German fixed words once (`UI` near the top of `build.mjs`): they use the formal "Sie".
+- `languages` in `content/site.json` (for example `["en", "de", "hi"]`) tells search engines which languages you speak. Fill it only with what you want clients to use.
+
+## The archive
+
+`content/archive.json` holds dated events, shown as one page per period. An entry is public only when `status` is `confirmed`, its `check` question is answered and emptied, and `added` holds the date it went on the site (for example `2026-12-20`). Until then it shows only in the preview, at `/archive/`.
+
+## Hosting on Cloudflare
+
+1. Push this repository to a private GitHub repository you own.
+2. In Cloudflare: Workers & Pages, create an application from that repository.
+3. Build command `node build.mjs`, deploy command `npx wrangler deploy`.
+4. Add the domain under the Worker's Domains & Routes.
+
+After that, editing a file on GitHub rebuilds the site.
+
+## Deploying from this Mac instead
+
+Sign in to Cloudflare. A browser window opens, and the email and password are typed only on Cloudflare's own page. Nothing is saved in this folder.
+
+```bash
+npx --yes wrangler@4 login
+```
+
+Then deploy (steps, checks and rollback are in `GO-LIVE.md`):
+
+```bash
+bash tools/deploy.sh
+```
+
+It refuses to run unless `launch` or `approved` is `true` in `content/site.json`, checks the sign-in is Sanya's account, tests, deploys, then signs out. To sign out by hand at any time:
+
+```bash
+npx --yes wrangler@4 logout
+```
+
+`cloudflare.env` is an optional alternative for an API token (never a password). If used, it is masked after the deploy.
+
+## Domain and email: read before changing anything
+
+No address at `@sanyakhurana.com` has ever been used, but RK's instruction (5 December 2026) is to keep the old Google MX records as they were. Do not turn on Cloudflare Email Routing for the root domain without a new yes: it replaces them.
+
+Added to her Cloudflare account (Free plan) on 5 December 2026. Name servers to set at GoDaddy: `george.ns.cloudflare.com` and `kiki.ns.cloudflare.com` (replacing `ns27.domaincontrol.com` and `ns28.domaincontrol.com`; putting those two back undoes the move). Records Cloudflare imported: A `15.197.148.33`, A `3.33.130.190`, CNAME `www`, CNAME `_domainconnect`, and the two Google MX records.
+
+## Make the form deliver
+
+Until this is done the form tells the visitor the note was not sent. It never pretends.
+
+1. `npx wrangler kv namespace create ENQUIRIES`, then paste the id into `wrangler.jsonc`.
+2. For email: on hold, because Email Routing would replace the MX records (see above). Notes are stored in KV and read in the Cloudflare dashboard. Leave `send_email` commented.
+3. Spam check (recommended): create a Turnstile widget, put the site key in `content/site.json`, and save the secret with `npx wrangler secret put TURNSTILE_SECRET`.
+4. Add a rate limiting rule in Cloudflare for `/api/enquiry`.
+5. Send one test note yourself.
+
+Keep secrets out of this repository.
+
+## Launch checklist
+
+- [ ] Sanya has read every page in the preview and approved it.
+- [ ] `approved` is `true` in `content/site.json` (until then search engines are told to stay away).
+- [ ] Form delivers a test note.
+- [ ] GA4 ID and Search Console token added, sitemap submitted.
+- [ ] LinkedIn, Topmate and other profiles link back to the site, with the same name and description.
+
+## Rolling back
+
+Cloudflare keeps earlier versions of a Worker: open Deployments and roll back, or revert the commit.

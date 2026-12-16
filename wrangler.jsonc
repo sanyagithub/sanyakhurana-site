@@ -1,0 +1,21 @@
+{
+  "name": "sanyakhurana-site",
+  "workers_dev": true,
+  // the domain's parking A records stay; this route answers in front of them
+  "routes": [{ "pattern": "sanyakhurana.com/*", "zone_name": "sanyakhurana.com" }],
+  "account_id": "1d7a06a8d00d2879ea6d7edfa5947c4e",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+
+  // Turn on before launch (see README, "Make the form deliver"):
+  // ,"kv_namespaces": [{ "binding": "ENQUIRIES", "id": "<id from: npx wrangler kv namespace create ENQUIRIES>" }]
+  // ,"send_email": [{ "name": "EMAIL", "destination_address": "sanya@monica.in" }]
+  // ,"vars": { "MAIL_FROM": "website@sanyakhurana.com", "MAIL_TO": "sanya@monica.in" }
+}

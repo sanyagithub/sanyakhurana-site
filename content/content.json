@@ -1,0 +1,352 @@
+{
+  "hero": {
+    "line": "I write the code that listens to the line.",
+    "words": [
+      [
+        [
+          "I",
+          0
+        ]
+      ],
+      [
+        [
+          "write",
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "the",
+          0
+        ]
+      ],
+      [
+        [
+          "code",
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "that",
+          0
+        ]
+      ],
+      [
+        [
+          "lis",
+          1,
+          1
+        ],
+        [
+          "tens",
+          0
+        ]
+      ],
+      [
+        [
+          "to",
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          "the",
+          0
+        ]
+      ],
+      [
+        [
+          "line.",
+          1
+        ]
+      ]
+    ],
+    "note": "The line is scanned as verse: a curve marks a light syllable, a slash marks a stressed one. Five rising feet, iambic pentameter.",
+    "intro": "I'm Sanya Khurana, a software developer, author and mentor in Delhi.",
+    "promise": "I help founders build software, and help women back themselves.",
+    "who": "Software developer, author, poet, singer and mentor in Delhi."
+  },
+  "paths": [
+    {
+      "href": "/build/",
+      "title": "Build with me",
+      "text": "For founders and organisations who want a first version that works, and a straight answer about what to build.",
+      "go": "Tell me your idea"
+    },
+    {
+      "href": "/learn/",
+      "title": "Learn with me",
+      "text": "For women and girls finding their way in technology, careers or poetry.",
+      "go": "See how I mentor"
+    },
+    {
+      "href": "/work-with-me/",
+      "title": "Invite me",
+      "text": "For talks, workshops, research and creative collaborations.",
+      "go": "Send an invitation"
+    }
+  ],
+  "record": [
+    {
+      "year": "2016",
+      "title": "Named in Google’s Anita Borg scholarship list",
+      "text": "Among the Asia Pacific recipients.",
+      "link": "googleList",
+      "linkText": "Google’s announcement",
+      "status": "confirmed"
+    },
+    {
+      "year": "2018",
+      "title": "Adobe Life writes about her path into Adobe",
+      "text": "A Grace Hopper scholarship, an internship in Noida, then the Adobe Sign team.",
+      "link": "adobeStory",
+      "linkText": "Read the Adobe story",
+      "status": "confirmed"
+    },
+    {
+      "year": "2018",
+      "title": "TEDx talk at TEDxJUET",
+      "text": "“Only a dead fish go with the flow.”",
+      "link": "tedx",
+      "linkText": "Watch the talk",
+      "status": "confirmed"
+    },
+    {
+      "year": "2019",
+      "title": "Publishes One Action",
+      "text": "A book about women's dreams and ambitions.",
+      "link": "goodreads",
+      "linkText": "See the book",
+      "status": "confirmed"
+    },
+    {
+      "year": "2019",
+      "title": "Lean In India reaches 4,000 members",
+      "text": "The network she co-founded, as she told YourStory that year.",
+      "link": "yourstory",
+      "linkText": "Read the interview",
+      "status": "confirmed"
+    },
+    {
+      "year": "2021",
+      "title": "Releases the song Kanha Re",
+      "text": "Her first single, for Janmashtami.",
+      "link": "loudest",
+      "linkText": "Loudest on the release",
+      "status": "confirmed"
+    },
+    {
+      "year": "2024",
+      "title": "Builds an AI fitness app at a Fleak hackathon",
+      "text": "With a teammate, during SF Tech Week.",
+      "link": "hackathon",
+      "linkText": "Read her post",
+      "status": "confirmed"
+    },
+    {
+      "year": "2026",
+      "title": "Writes on scansion and building Poetcraft",
+      "text": "A guest essay on Annie Finch's Substack.",
+      "link": "scansionPost",
+      "linkText": "Read the essay",
+      "status": "confirmed"
+    }
+  ],
+  "services": [
+    {
+      "title": "First versions for startups",
+      "text": "Turning an idea into a working product you can put in front of people, with the technical plan behind it.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Fractional CTO",
+      "text": "Technical direction for teams that need senior judgment without a full-time hire.",
+      "status": "confirmed"
+    },
+    {
+      "title": "AI features and agentic workflows",
+      "text": "Assistants and automated steps that do a defined job, with a person able to check what they did.",
+      "status": "pending"
+    },
+    {
+      "title": "Advanced AI and language work",
+      "text": "Models and tools for text, especially where nuance matters more than speed.",
+      "status": "pending"
+    }
+  ],
+  "projects": [
+    {
+      "title": "An iPhone app, preparing for release",
+      "text": "Add its name, what it does, who it is for and, once it is out, the App Store link.",
+      "status": "pending"
+    }
+  ],
+  "teaching": [
+    {
+      "title": "One-to-one mentoring",
+      "text": "A focused conversation about where you are and what you want next."
+    },
+    {
+      "title": "Career guidance",
+      "text": "For students, early developers and women returning to work."
+    },
+    {
+      "title": "Interview preparation and résumé review",
+      "text": "Practical feedback before it counts."
+    }
+  ],
+  "workshops": [
+    {
+      "title": "Workshops and circles",
+      "text": "Small groups on confidence, technology and peer support.",
+      "status": "pending"
+    },
+    {
+      "title": "Poetry meter classes",
+      "text": "Learning to hear and write in meter.",
+      "status": "pending"
+    }
+  ],
+  "books": [
+    {
+      "title": "One Action: Towards Women's Dreams and Ambitions",
+      "year": "2019",
+      "text": "On the barriers between women and what they want, from patriarchy to “log kya kahenge”.",
+      "link": "goodreads",
+      "linkText": "See it on Goodreads"
+    },
+    {
+      "title": "Dark Clouds: A Poetic Journey Through Depression",
+      "year": "",
+      "text": "Poems on depression and resilience.",
+      "link": "amazon",
+      "linkText": "See her books on Amazon"
+    }
+  ],
+  "testimonials": [],
+  "faq": [
+    {
+      "q": "Who is Sanya Khurana?",
+      "a": "A software developer, author and mentor based in Delhi. She is a former Adobe engineer, a co-founder of Lean In India, a TEDx speaker and the author of two books."
+    },
+    {
+      "q": "What is Poetcraft?",
+      "a": "A poetry meter app that Sanya Khurana and the poet Annie Finch are building. It is in development."
+    },
+    {
+      "q": "Does she mentor women and students?",
+      "a": "Yes. She offers mentoring, career guidance, interview preparation and résumé review, and can be booked through Topmate, or by writing to her."
+    },
+    {
+      "q": "Can she work with teams in the UK, Germany or elsewhere in Europe?",
+      "a": "Yes. She is based in Delhi and works remotely with teams in other countries.",
+      "status": "pending"
+    },
+    {
+      "q": "Can I write or talk to her in German?",
+      "a": "Yes. You can write your note in German, and she can talk with you in German.",
+      "status": "pending"
+    },
+    {
+      "q": "How do I work with her?",
+      "a": "Send a short note through the Write to me page saying who you are and what you have in mind. She reads it and replies if it is a fit."
+    }
+  ],
+  "fit": {
+    "yes": [
+      "Work that is useful to the people who will use it",
+      "Founders and teams who can say what problem they are solving",
+      "Education, women's communities, poetry, language and creative tools",
+      "Research collaborations with a clear question"
+    ],
+    "no": [
+      "Products built to mislead, spy on or pressure people",
+      "Ghost-writing reviews, testimonials or academic work",
+      "Unpaid work presented as exposure",
+      "Messages without a name and a purpose"
+    ]
+  },
+  "started": [
+    {
+      "title": "A campus circle that grew",
+      "text": "A Lean In circle that began with 12 members and passed 200 within a year.",
+      "link": "yourstory",
+      "linkText": "Her interview",
+      "status": "confirmed"
+    },
+    {
+      "title": "Lean In India",
+      "text": "Co-founded with Rashmeet Kaur while studying, so women across the country could start circles. 4,000 members by 2019.",
+      "link": "yourstory",
+      "linkText": "Her interview",
+      "status": "confirmed"
+    },
+    {
+      "title": "Poetcraft",
+      "text": "A poetry meter app, being built with the poet Annie Finch.",
+      "link": "scansionPost",
+      "linkText": "Her essay",
+      "status": "confirmed"
+    }
+  ],
+  "research": [
+    {
+      "title": "What I am researching now",
+      "text": "Add your question in your own words: meter, poetry, or both.",
+      "status": "pending"
+    },
+    {
+      "title": "Findings and writing",
+      "text": "Add papers, essays or notes you are happy to show.",
+      "status": "pending"
+    }
+  ],
+  "voices": [
+    {
+      "id": "code",
+      "title": "Code",
+      "text": "Developer on the Adobe Sign team at Adobe.",
+      "link": "adobeStory",
+      "linkText": "Adobe’s account"
+    },
+    {
+      "id": "metre",
+      "title": "Metre",
+      "text": "Writes on scansion, and is building Poetcraft with the poet Annie Finch.",
+      "link": "scansionPost",
+      "linkText": "Her essay"
+    },
+    {
+      "id": "song",
+      "title": "Song",
+      "text": "Hindustani classical singer, with a released song, Kanha Re.",
+      "link": "kanhaRe",
+      "linkText": "Listen to Kanha Re"
+    },
+    {
+      "id": "books",
+      "title": "Books",
+      "text": "One Action, on women’s dreams and ambitions, and Dark Clouds, poems.",
+      "link": "amazon",
+      "linkText": "Her books"
+    },
+    {
+      "id": "leading",
+      "title": "Leading",
+      "text": "Co-founded Lean In India. Spoke at TEDxJUET.",
+      "link": "tedx",
+      "linkText": "Watch the talk"
+    },
+    {
+      "id": "mentoring",
+      "title": "Mentoring",
+      "text": "Mentors women and students in technology and careers.",
+      "link": "topmate",
+      "linkText": "Times on Topmate"
+    }
+  ]
+}

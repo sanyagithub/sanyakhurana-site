@@ -1,0 +1,12 @@
+dist/
+dist-preview/
+.DS_Store
+.env
+.dev.vars
+.wrangler/
+node_modules/
+shots/
+cloudflare.env
+cloudflare.env.tmp
+briefs/
+archive/*/APPROVALS.md
