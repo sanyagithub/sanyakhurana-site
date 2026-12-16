@@ -78,4 +78,4 @@ Ask Sanya:
 - "On the record": the home page shows ten highlights, mixing her biggest moments with one from each side of her work, Adobe included; the full list stays on the Story page. Change the picks with `"highlight": true` in `content/archive.json`.
 - Work, on the Build page: the NGO reports app (NGO not named) and the meter app for children (beta tested, then stopped). 
   - Ebb Pulse, the Apple Watch app, described from its own page (github.com/sanyagithub/ebbpulse).
-  - [ ] Is Ebb Pulse on the App Store, and is its page published? Add the link to `site.json` (`appStore`) once it is.
+  - Ebb Pulse is not on the App Store yet (16 December 2026); the site says so. Add the link to `site.json` (`appStore`) when it is.
