@@ -70,3 +70,4 @@ Sourced from public pages, not confirmed by her. Easy to change in `content/cont
 - 7 Dec 2026: GA4 event data retention changed from 2 to 14 months (RK). Undo: Admin > Data collection and modification > Data retention.
 - 16 Dec 2026: source committed and pushed to the private repo https://github.com/oldyor/sanyakhurana-site. sanyagithub (her account) invited with write access; admin is not possible on a personal-account repo.
 - 16 Dec 2026: transfer of the repository to sanyagithub requested (RK). Pending until she accepts the GitHub email, which lapses after 1 day. After it, set the remote: git remote set-url origin https://github.com/sanyagithub/sanyakhurana-site.git
+- 16 Dec 2026: transfer accepted. Owner is sanyagithub; RK (oldyor) has write access. This Mac's remote updated.
