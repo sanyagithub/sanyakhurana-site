@@ -203,7 +203,7 @@ const icon = (id) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" st
 
 // The "y" of her first name: a real peacock feather is its long stroke. The letter itself stays in the text.
 // Units: 1000 = 1em, baseline at 0. The feather is turned about the foot of its quill, at the letter's tail.
-const yMark = `<span class="y"><span class="unseen">y</span><img class="plume" src="/assets/feather.webp" alt="" width="900" height="1621"><svg viewBox="0 -480 500 480" aria-hidden="true"><path d="M5-480H140L300-95 252 25Z"/><path d="M375-480H505L215 105Q160 215 75 250Q35 262 20 235Q10 205 45 195Q105 185 150 90Z"/></svg></span>`;
+const yMark = `<span class="y"><span class="unseen">y</span><img class="plume" src="/assets/feather-plume.webp" alt="" width="360" height="648"><svg viewBox="0 -480 500 480" aria-hidden="true"><path d="M5-480H140L300-95 252 25Z"/><path d="M375-480H505L215 105Q160 215 75 250Q35 262 20 235Q10 205 45 195Q105 185 150 90Z"/></svg></span>`;
 const featherY = (word) => word.includes("y") ? word.split("y").map(esc).join(yMark) : esc(word);
 
 const head = (title, lead) => `<div class="page-head"><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></div>`;
