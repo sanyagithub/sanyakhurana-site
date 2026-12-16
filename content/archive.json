@@ -21,24 +21,54 @@
       "status": "confirmed"
     },
     {
-      "when": "2015 and 2016",
-      "title": "Scholarships",
-      "text": "A Grace Hopper Conference scholarship led to an internship at Adobe. She also received Google Women Techmakers and Facebook Grace Hopper Conference scholarships.",
-      "url": "https://www.youtube.com/watch?v=XxUx2EkLaCo",
-      "linkText": "TEDx description",
-      "check": "Are the years right: Grace Hopper India 2015, Google and Facebook 2016?",
-      "added": "",
-      "status": "pending"
+      "when": "2015",
+      "title": "Grace Hopper Celebration India scholarship",
+      "text": "She won a GHCI scholarship in 2015. It led to an internship at Adobe in Noida.",
+      "url": "https://blog.adobe.com/en/publish/2018/10/03/sanya-khurana-lean-in",
+      "linkText": "Read the Adobe story",
+      "check": "",
+      "added": "2026-12-16",
+      "status": "confirmed"
     },
     {
-      "when": "Date to confirm",
-      "title": "Lean In Regional Leaders Conference",
-      "text": "Invited twice to the conference in Palo Alto, with a travel grant.",
+      "when": "2016",
+      "title": "Facebook Grace Hopper Conference scholarship",
+      "text": "She won Facebook's scholarship to attend the Grace Hopper Conference.",
+      "url": "",
+      "linkText": "",
+      "check": "",
+      "added": "2026-12-16",
+      "status": "confirmed"
+    },
+    {
+      "when": "2016",
+      "title": "Invited to the Lean In Network Leaders Conference",
+      "text": "Invited to the conference in Palo Alto, where she met Sheryl Sandberg.",
       "url": "https://www.youtube.com/watch?v=XxUx2EkLaCo",
       "linkText": "TEDx description",
-      "check": "Which years? Did you attend both?",
-      "added": "",
-      "status": "pending"
+      "check": "",
+      "added": "2026-12-16",
+      "status": "confirmed"
+    },
+    {
+      "when": "2017",
+      "title": "Invited again to the Lean In Network Leaders Conference",
+      "text": "Invited back to the conference in Palo Alto.",
+      "url": "https://www.youtube.com/watch?v=XxUx2EkLaCo",
+      "linkText": "TEDx description",
+      "check": "",
+      "added": "2026-12-16",
+      "status": "confirmed"
+    },
+    {
+      "when": "2023",
+      "title": "Lean In Network Leaders Conference, a third invitation",
+      "text": "Invited once more to the conference in Palo Alto.",
+      "url": "",
+      "linkText": "",
+      "check": "",
+      "added": "2026-12-16",
+      "status": "confirmed"
     },
     {
       "when": "November 2016",

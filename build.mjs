@@ -232,7 +232,7 @@ const scanned = c.hero.words.map((word, w) =>
 const showWhen = (e) => !/^(19|20)\d\d$/.test(e.when.trim());
 const record = `<ol class="record">${recordYears.map((y) =>
   `<li><h3 class="year">${esc(y.year)}</h3><ul>${y.entries.map((e) =>
-    `<li><h4>${esc(e.title)}${tag(e)}</h4>${showWhen(e) ? `<p class="date">${esc(e.when)}</p>` : ""}<p>${esc(e.text)} <a href="${esc(e.url)}" rel="noopener">${esc(e.linkText)}</a></p>${
+    `<li><h4>${esc(e.title)}${tag(e)}</h4>${showWhen(e) ? `<p class="date">${esc(e.when)}</p>` : ""}<p>${esc(e.text)}${e.url ? ` <a href="${esc(e.url)}" rel="noopener">${esc(e.linkText)}</a>` : ""}</p>${
       PREVIEW && e.check ? `<p class="check-note">Please check: ${esc(e.check)}</p>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol>`;
 
 page({

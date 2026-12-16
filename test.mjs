@@ -57,7 +57,8 @@ await step("the record shows every confirmed entry, newest first, and notes neve
   assert.ok(!all.includes('href="/archive/'));
   const home = fs.readFileSync("dist/index.html", "utf8");
   const shown = data.entries.filter((e) => e.status !== "pending");
-  for (const e of shown) assert.ok(home.includes(e.url.replace(/&/g, "&amp;")), e.title);
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  for (const e of shown) assert.ok(home.includes(`<h4>${esc(e.title)}`), e.title);
   const years = [...home.matchAll(/<h3 class="year">(\d{4})<\/h3>/g)].map((m) => +m[1]);
   assert.deepEqual(years, [...years].sort((a, b) => b - a));
 });
