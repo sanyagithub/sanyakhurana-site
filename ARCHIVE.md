@@ -16,7 +16,7 @@ Mark each row: **Yes** (add it), **Change**, or **No** (leave it out).
 | January 2018 (video 9 April 2018) | TEDxJUET talk, "Only a dead fish go with the flow"; says Lean In India had 2,000 members and 70 circles | [YouTube](https://www.youtube.com/watch?v=XxUx2EkLaCo) | Opened | |
 | 14 July 2018 | First "Lean In India Saturday", with Huddle | [Lean In India post](https://www.facebook.com/leaninforindia/posts/on-14th-july-2018-we-hosted-our-very-first-lean-in-india-saturday-in-collaborati/2134095100213031/) | Extract. Was she there? | |
 | 2018 | Lean In India Summit 2018 (described as the 3rd edition, which does not match "first" in 2017) | [Lean In at IGDTUW](https://x.com/leaninigdtuw) | Extract | |
-| October 2018 | Adobe Life story | [Archived copy](https://web.archive.org/web/2019id_/https://blogs.adobe.com/adobelife/2018/10/03/sanya-khurana-lean-in/) | Opened earlier | |
+| October 2018 | Adobe Life story | [Adobe blog](https://blog.adobe.com/en/publish/2018/10/03/sanya-khurana-lean-in) | Opened earlier | |
 | March 2019 | *One Action* published | [Goodreads](https://www.goodreads.com/en/book/show/44307017-one-action---towards-women-s-dreams-and-ambitions) | Checked earlier | |
 | September 2019 | YourStory interview: 4,000 members; new circles that year in Ludhiana, Kolkata and Chennai | [YourStory](https://yourstory.com/herstory/2019/09/lean-in-india-founder-sanya-khurana-book) | Opened | |
 | 28 July, year not shown | Panel "Let's Reclaim Our Power", Sunshine Festival, 5th edition | [Announcement](https://www.facebook.com/arundhati.ghosh.148/posts/so-we-are-just-a-week-away-july-28-at-7-pm-from-listening-to-kavita-krishnan-mee/10159747257080407/) | Extract | |

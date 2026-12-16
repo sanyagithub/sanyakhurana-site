@@ -90,72 +90,6 @@
       "go": "Send an invitation"
     }
   ],
-  "record": [
-    {
-      "year": "2016",
-      "title": "Named in Google’s Anita Borg scholarship list",
-      "text": "Among the Asia Pacific recipients.",
-      "link": "googleList",
-      "linkText": "Google’s announcement",
-      "status": "confirmed"
-    },
-    {
-      "year": "2018",
-      "title": "Adobe Life writes about her path into Adobe",
-      "text": "A Grace Hopper scholarship, an internship in Noida, then the Adobe Sign team.",
-      "link": "adobeStory",
-      "linkText": "Read the Adobe story",
-      "status": "confirmed"
-    },
-    {
-      "year": "2018",
-      "title": "TEDx talk at TEDxJUET",
-      "text": "“Only a dead fish go with the flow.”",
-      "link": "tedx",
-      "linkText": "Watch the talk",
-      "status": "confirmed"
-    },
-    {
-      "year": "2019",
-      "title": "Publishes One Action",
-      "text": "A book about women's dreams and ambitions.",
-      "link": "goodreads",
-      "linkText": "See the book",
-      "status": "confirmed"
-    },
-    {
-      "year": "2019",
-      "title": "Lean In India reaches 4,000 members",
-      "text": "The network she co-founded, as she told YourStory that year.",
-      "link": "yourstory",
-      "linkText": "Read the interview",
-      "status": "confirmed"
-    },
-    {
-      "year": "2021",
-      "title": "Releases the song Kanha Re",
-      "text": "Her first single, for Janmashtami.",
-      "link": "loudest",
-      "linkText": "Loudest on the release",
-      "status": "confirmed"
-    },
-    {
-      "year": "2024",
-      "title": "Builds an AI fitness app at a Fleak hackathon",
-      "text": "With a teammate, during SF Tech Week.",
-      "link": "hackathon",
-      "linkText": "Read her post",
-      "status": "confirmed"
-    },
-    {
-      "year": "2026",
-      "title": "Writes on scansion and building Poetcraft",
-      "text": "A guest essay on Annie Finch's Substack.",
-      "link": "scansionPost",
-      "linkText": "Read the essay",
-      "status": "confirmed"
-    }
-  ],
   "services": [
     {
       "title": "First versions for startups",
@@ -231,7 +165,7 @@
   "faq": [
     {
       "q": "Who is Sanya Khurana?",
-      "a": "A software developer, author and mentor based in Delhi. She is a former Adobe engineer, a co-founder of Lean In India, a TEDx speaker and the author of two books."
+      "a": "A software developer, author and mentor based in Delhi. She is a former Adobe engineer, a co-founder of Lean In India, a TEDx speaker, the author of two books, and co-director of the Poetry Witch community."
     },
     {
       "q": "What is Poetcraft?",
@@ -316,7 +250,7 @@
     {
       "id": "metre",
       "title": "Metre",
-      "text": "Writes on scansion, and is building Poetcraft with the poet Annie Finch.",
+      "text": "Co-director of the Poetry Witch community. Writes on scansion, and is building Poetcraft with the poet Annie Finch.",
       "link": "scansionPost",
       "linkText": "Her essay"
     },

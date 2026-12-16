@@ -84,17 +84,27 @@ const UI = {
 };
 const postDate = (p) => new Date(p.date + "T00:00:00Z").toLocaleDateString(UI[p.lang].date, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-/* ---------- archive: dated events, one page per period ---------- */
+/* ---------- the record: every dated event, newest year first ---------- */
 const archive = JSON.parse(read("content/archive.json"));
 for (const e of archive.entries) {
   if (e.status === "pending") continue;
-  if (e.check) throw new Error(`archive "${e.title}": answer and empty "check" before confirming it`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.added)) throw new Error(`archive "${e.title}": set "added" to the date it goes on the site`);
+  if (e.check) throw new Error(`record "${e.title}": answer and empty "check" before confirming it`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.added)) throw new Error(`record "${e.title}": set "added" to the date it goes on the site`);
+  if (!/\b(19|20)\d\d\b/.test(e.when)) throw new Error(`record "${e.title}": "when" needs a year`);
 }
-const periods = archive.periods
-  .map((p) => ({ ...p, path: `/archive/${p.id}/`, entries: live(archive.entries).filter((e) => e.period === p.id) }))
-  .filter((p) => p.entries.length);
-const longDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+// Sort key from "when": its last year, then its month if it names one. No year sorts last.
+const whenKey = (when) => {
+  const years = when.match(/\b(19|20)\d\d\b/g);
+  const month = MONTHS.findIndex((m) => when.toLowerCase().includes(m));
+  return years ? +years[years.length - 1] * 100 + (month + 1) : -1;
+};
+const recordYears = [];
+for (const e of live(archive.entries).sort((a, b) => whenKey(b.when) - whenKey(a.when))) {
+  const year = whenKey(e.when) < 0 ? "Year to confirm" : String(Math.floor(whenKey(e.when) / 100));
+  if (recordYears.at(-1)?.year !== year) recordYears.push({ year, entries: [] });
+  recordYears.at(-1).entries.push(e);
+}
 
 /* ---------- layout ---------- */
 const nav = [
@@ -203,13 +213,15 @@ const icon = (id) => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" st
 
 // The "y" of her first name: a real peacock feather is its long stroke. The letter itself stays in the text.
 // Units: 1000 = 1em, baseline at 0. The feather is turned about the foot of its quill, at the letter's tail.
-const yMark = `<span class="y"><span class="unseen">y</span><img class="plume" src="/assets/feather.webp" alt="" width="900" height="1621"><svg viewBox="0 -480 500 480" aria-hidden="true"><path d="M5-480H140L300-95 252 25Z"/><path d="M375-480H505L215 105Q160 215 75 250Q35 262 20 235Q10 205 45 195Q105 185 150 90Z"/></svg></span>`;
+const yMark = `<span class="y"><span class="unseen">y</span><img class="plume" src="/assets/feather-plume.webp" alt="" width="360" height="648"><svg viewBox="0 -480 500 480" aria-hidden="true"><path d="M5-480H140L300-95 252 25Z"/><path d="M375-480H505L215 105Q160 215 75 250Q35 262 20 235Q10 205 45 195Q105 185 150 90Z"/></svg></span>`;
 const featherY = (word) => word.includes("y") ? word.split("y").map(esc).join(yMark) : esc(word);
 
 const head = (title, lead) => `<div class="page-head"><h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p></div>`;
 const list = (items) => `<ul class="entries">${items.map((i) => `<li><h3>${esc(i.title)}${tag(i)}</h3><p>${esc(i.text)}</p></li>`).join("")}</ul>`;
 
 /* ---------- build ---------- */
+// Start from an empty folder, so a page that was removed is not deployed again.
+fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
 
@@ -217,8 +229,11 @@ const scanned = c.hero.words.map((word, w) =>
   `<span class="word">${word.map(([text, stress, footEnd]) =>
     `<span class="syl ${stress ? "up" : "down"}${footEnd && w < c.hero.words.length - 1 ? " foot" : ""}">${esc(text)}</span>`).join("")}</span>`).join(" ");
 
-const record = `<ol class="record">${live(c.record).map((r) =>
-  `<li><span class="year">${esc(r.year)}</span><div><h3>${esc(r.title)}${tag(r)}</h3><p>${esc(r.text)} ${ext(r.link, r.linkText)}</p></div></li>`).join("")}</ol>`;
+const showWhen = (e) => !/^(19|20)\d\d$/.test(e.when.trim());
+const record = `<ol class="record">${recordYears.map((y) =>
+  `<li><h3 class="year">${esc(y.year)}</h3><ul>${y.entries.map((e) =>
+    `<li><h4>${esc(e.title)}${tag(e)}</h4>${showWhen(e) ? `<p class="date">${esc(e.when)}</p>` : ""}<p>${esc(e.text)}${e.url ? ` <a href="${esc(e.url)}" rel="noopener">${esc(e.linkText)}</a>` : ""}</p>${
+      PREVIEW && e.check ? `<p class="check-note">Please check: ${esc(e.check)}</p>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol>`;
 
 page({
   path: "/", title: "Home",
@@ -248,7 +263,7 @@ page({
 <section class="band" id="started"><h2>What I’ve started</h2>
   <ul class="started">${live(c.started).map((x) => `<li><h3>${esc(x.title)}${tag(x)}</h3><p>${esc(x.text)} ${ext(x.link, x.linkText)}</p></li>`).join("")}</ul>
 </section>
-<section class="band"><h2>On the record</h2>${record}${periods.length ? `<p><a href="/archive/">See the dated archive</a></p>` : ""}</section>
+<section class="band"><h2>On the record</h2>${record}</section>
 <section class="say">
   <blockquote><p>“Assume you’re qualified. Don’t underplay your hand.”</p><footer>Sanya, to women applying for roles, in ${ext("adobeStory", "Adobe Life, 2018")}</footer></blockquote>
 </section>
@@ -287,14 +302,14 @@ ${workshops.length ? `<section class="band"><h2>Groups and classes</h2>${list(wo
 
 page({
   path: "/story/", title: "Story", seo: "A woman coder's story: Adobe to Lean In India", crumb: "Story",
-  description: "How Sanya Khurana went from a Grace Hopper scholarship to Adobe, Lean In India, a TEDx talk and Poetcraft.",
+  description: "How Sanya Khurana went from a Grace Hopper India scholarship to Adobe, Lean In India, a TEDx talk and Poetcraft.",
   body: `${head("Story", "A girl who loved maths and code was told they weren't for her. She kept going, and started making room for others.")}
 <section class="prose">
-<p>While studying for a Master of Computer Applications at Indira Gandhi Delhi Technical University for Women, Sanya received a scholarship to the Grace Hopper Celebration. A meeting there led to an internship at Adobe in Noida, and then a developer's job on the Adobe Sign team.</p>
+<p>While studying for a Master of Computer Applications at Indira Gandhi Delhi Technical University for Women, Sanya received a scholarship to GHCI, the Grace Hopper Celebration India, in 2015. A meeting there led to an internship at Adobe in Noida, and then a developer's job on the Adobe Sign team.</p>
 <p>In 2014 her father gave her Sheryl Sandberg's book <i>Lean In</i>. It led her to start a circle on campus, and then to co-found Lean In India, an independent organisation affiliated with LeanIn.Org, so that women could start circles of their own.</p>
-<p>She writes, speaks and sings Hindustani classical music. Today she is building Poetcraft with the poet Annie Finch, and co-leads the ${ext("poetryWitch", "Poetry Witch community")} with her.</p>
+<p>She writes, speaks and sings Hindustani classical music. Today she is building Poetcraft with the poet Annie Finch, and is co-director of the ${ext("poetryWitch", "Poetry Witch community")}.</p>
 </section>
-<section class="band"><h2>On the record</h2>${record}${periods.length ? `<p><a href="/archive/">See the dated archive</a></p>` : ""}</section>`,
+<section class="band"><h2>On the record</h2>${record}</section>`,
 });
 
 page({
@@ -406,22 +421,6 @@ page({
   body: `${head("This page isn't here", "The address may have changed. Start again from the home page.")}<section class="prose"><p><a class="button" href="/">Go to the home page</a></p></section>`,
 });
 
-if (periods.length) {
-  page({
-    path: "/archive/", title: "Archive", seo: "Talks, events and writing since 2014", crumb: "Archive",
-    description: "A dated archive of Sanya Khurana's talks, events, books and writing, with links to the original sources.",
-    body: `${head("Archive", "Talks, events and writing, with a link to where each one first appeared.")}
-<section class="band"><ul class="entries">${periods.map((p) => `<li><h2><a href="${p.path}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></li>`).join("")}</ul></section>`,
-  });
-  for (const p of periods) page({
-    path: p.path, title: p.title, crumb: p.title, description: `${p.summary} From Sanya Khurana's archive, with sources.`,
-    body: `${head(p.title, p.summary)}
-<section class="band"><ol class="record timeline">${p.entries.map((e) => `<li><div><p class="date">${esc(e.when)}</p><h2>${esc(e.title)}${tag(e)}</h2><p>${esc(e.text)} <a href="${esc(e.url)}" rel="noopener">${esc(e.linkText)}</a></p>${
-      e.added ? `<p class="date">Added to this site on ${longDate(e.added)}.</p>` : ""}${
-      PREVIEW && e.check ? `<p class="check-note">Please check: ${esc(e.check)}</p>` : ""}</div></li>`).join("")}</ol></section>
-<section class="prose"><p><a href="/archive/">All years</a></p></section>`,
-  });
-}
 
 for (const p of own) page({
   path: p.path, title: p.title, crumb: p.title, lang: p.lang, description: p.summary,

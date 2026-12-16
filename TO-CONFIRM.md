@@ -17,10 +17,16 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 ## Facts shown publicly (from public sources, please check)
 - [ ] Mentoring, career guidance, interview preparation, résumé review (your Topmate page).
 - [ ] Fractional CTO is still your current work.
-- [ ] You still co-lead Poetry Witch and are building Poetcraft.
+- [x] Co-director of the Poetry Witch community (confirmed 16 December 2026). Still building Poetcraft?
 - [ ] Hindustani classical singing.
 - [ ] The Dark Clouds book, and whether to show it.
 - [ ] Naming Sheryl Sandberg's book on the Story page.
+
+## Confirmed 16 December 2026, now on the site
+- Two scholarships: GHCI (Grace Hopper Celebration India), 2015; and Facebook's scholarship to GHC (Grace Hopper Celebration) in Texas, 2016.
+- GHCI 2015 is the one that led to the Adobe internship in Noida (confirmed 16 December 2026).
+- Invited to the Lean In Network Leaders Conference in Palo Alto in 2016, 2017 and 2023, and met Sheryl Sandberg each time.
+- [ ] Any link for the Facebook scholarship and the 2023 conference? Both are shown without one.
 
 ## Hidden until you confirm (`status: pending`)
 - [ ] AI features and agentic workflows.
@@ -40,7 +46,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 
 ## Left out for lack of proof
 - Winning a hackathon.
-- Personal connections with Sheryl Sandberg, Susan Cain or others.
+- Personal connections with Susan Cain or others. (Meeting Sheryl Sandberg at the Lean In Network Leaders Conference in 2016, 2017 and 2023: confirmed by Sanya, 16 December 2026, and now on the site.)
 - Praise from Annie Finch (ask for two lines she approves).
 - Years at Adobe specifically (send start and end years).
 
