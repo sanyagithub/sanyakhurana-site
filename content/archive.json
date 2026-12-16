@@ -1,29 +1,6 @@
 {
-  "periods": [
-    {
-      "id": "2014-2017",
-      "title": "2014 to 2017: a circle becomes a network",
-      "summary": "A book from her father, a campus circle, Lean In India and a Google scholarship."
-    },
-    {
-      "id": "2018",
-      "title": "2018: a TEDx talk",
-      "summary": "The TEDx talk, and Adobe’s account of her path."
-    },
-    {
-      "id": "2019",
-      "title": "2019: One Action",
-      "summary": "Her first book, and two interviews about it."
-    },
-    {
-      "id": "since-2020",
-      "title": "Since 2020: song, code and meter",
-      "summary": "A released song, a hackathon, Poetcraft and an essay on scansion."
-    }
-  ],
   "entries": [
     {
-      "period": "2014-2017",
       "when": "2014",
       "title": "A book from her father",
       "text": "Her father gave her Sheryl Sandberg's Lean In. She later wrote to LeanIn.Org for help starting a circle.",
@@ -34,7 +11,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2014-2017",
       "when": "2015",
       "title": "A campus circle, then Lean In India",
       "text": "A circle of 12 grew into a campus network of more than 200 within a year. With Rashmeet Kaur she then started Lean In India.",
@@ -45,7 +21,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2014-2017",
       "when": "2015 and 2016",
       "title": "Scholarships",
       "text": "A Grace Hopper Conference scholarship led to an internship at Adobe. She also received Google Women Techmakers and Facebook Grace Hopper Conference scholarships.",
@@ -56,7 +31,6 @@
       "status": "pending"
     },
     {
-      "period": "2014-2017",
       "when": "Date to confirm",
       "title": "Lean In Regional Leaders Conference",
       "text": "Invited twice to the conference in Palo Alto, with a travel grant.",
@@ -67,7 +41,6 @@
       "status": "pending"
     },
     {
-      "period": "2014-2017",
       "when": "November 2016",
       "title": "Named in Google’s scholarship list",
       "text": "Google named her among the Asia Pacific recipients of its 2016 Anita Borg scholarship for women in technology.",
@@ -78,7 +51,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2014-2017",
       "when": "2017",
       "title": "The first Lean In India Summit",
       "text": "Lean In India held its first summit.",
@@ -89,7 +61,6 @@
       "status": "pending"
     },
     {
-      "period": "2018",
       "when": "January 2018",
       "title": "TEDx talk: Only a dead fish go with the flow",
       "text": "At TEDxJUET she spoke about the bias we carry, and asked: what would you do if you weren't afraid? Lean In India then had 2,000 members and 70 circles.",
@@ -100,7 +71,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2018",
       "when": "14 July 2018",
       "title": "The first Lean In India Saturday",
       "text": "Lean In India hosted its first Saturday gathering, with Huddle.",
@@ -111,7 +81,6 @@
       "status": "pending"
     },
     {
-      "period": "2018",
       "when": "October 2018",
       "title": "Adobe Life tells her story",
       "text": "Adobe wrote about her path from a Grace Hopper scholarship to the Adobe Sign team.",
@@ -122,7 +91,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2019",
       "when": "March 2019",
       "title": "One Action is published",
       "text": "Her book on women's dreams and ambitions.",
@@ -133,7 +101,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2019",
       "when": "April 2019",
       "title": "Eyra Magazine interview",
       "text": "On her book One Action and on starting Lean In Circles.",
@@ -144,7 +111,6 @@
       "status": "confirmed"
     },
     {
-      "period": "2019",
       "when": "September 2019",
       "title": "YourStory interview",
       "text": "On the book, and on Lean In India: 4,000 members, with new circles that year in Ludhiana, Kolkata and Chennai.",
@@ -155,7 +121,6 @@
       "status": "confirmed"
     },
     {
-      "period": "since-2020",
       "when": "Year to confirm",
       "title": "Panel: Let's Reclaim Our Power",
       "text": "A panellist at the fifth Sunshine Festival.",
@@ -166,7 +131,6 @@
       "status": "pending"
     },
     {
-      "period": "since-2020",
       "when": "About 2023",
       "title": "Dark Clouds is published",
       "text": "A poetic journey through depression.",
@@ -177,7 +141,6 @@
       "status": "pending"
     },
     {
-      "period": "since-2020",
       "when": "September 2021",
       "title": "Her song Kanha Re is released",
       "text": "Her first single, released for Janmashtami. She studied Hindustani music at the Shankar Mahadevan Academy.",
@@ -188,7 +151,6 @@
       "status": "confirmed"
     },
     {
-      "period": "since-2020",
       "when": "October 2024",
       "title": "A hackathon during SF Tech Week",
       "text": "Built an AI fitness app with a teammate at a Fleak hackathon.",
@@ -199,7 +161,6 @@
       "status": "confirmed"
     },
     {
-      "period": "since-2020",
       "when": "March 2025",
       "title": "Annie Finch introduces Poetcraft",
       "text": "The poet Annie Finch wrote that she and Sanya had been working for about a year on Poetcraft, an app that teaches meter.",
@@ -210,7 +171,6 @@
       "status": "confirmed"
     },
     {
-      "period": "since-2020",
       "when": "April 2026",
       "title": "An essay on scansion",
       "text": "A guest essay on Annie Finch's Substack about what scansion taught her while building Poetcraft.",

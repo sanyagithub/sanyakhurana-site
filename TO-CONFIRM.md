@@ -17,7 +17,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 ## Facts shown publicly (from public sources, please check)
 - [ ] Mentoring, career guidance, interview preparation, résumé review (your Topmate page).
 - [ ] Fractional CTO is still your current work.
-- [ ] You still co-lead Poetry Witch and are building Poetcraft.
+- [x] Co-director of the Poetry Witch community (confirmed 16 December 2026). Still building Poetcraft?
 - [ ] Hindustani classical singing.
 - [ ] The Dark Clouds book, and whether to show it.
 - [ ] Naming Sheryl Sandberg's book on the Story page.

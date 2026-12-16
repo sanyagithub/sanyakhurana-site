@@ -24,7 +24,8 @@ runs the checks. Run it before every deploy.
 
 | To change | Edit |
 |---|---|
-| Any wording, services, books, timeline, questions | `content/content.json` |
+| Any wording, services, books, questions | `content/content.json` |
+| The "On the record" list | `content/archive.json` |
 | Links, photo, analytics, domain, launch switch | `content/site.json` |
 | Blog posts | `content/posts/*.md` |
 | Colours and type | the variables at the top of `assets/styles.css` |
@@ -48,9 +49,9 @@ Copy `content/page-template.md` into `content/pages/` and name it like the addre
 - Please check the German fixed words once (`UI` near the top of `build.mjs`): they use the formal "Sie".
 - `languages` in `content/site.json` (for example `["en", "de", "hi"]`) tells search engines which languages you speak. Fill it only with what you want clients to use.
 
-## The archive
+## On the record
 
-`content/archive.json` holds dated events, shown as one page per period. An entry is public only when `status` is `confirmed`, its `check` question is answered and emptied, and `added` holds the date it went on the site (for example `2026-12-20`). Until then it shows only in the preview, at `/archive/`.
+`content/archive.json` holds every dated event. All of them are shown in one list, "On the record", on the home page and the Story page: newest year first, with that year's events together. There are no separate archive pages. An entry is public only when `status` is `confirmed`, its `check` question is answered and emptied, `added` holds the date it went on the site (for example `2026-12-20`), and `when` contains a year. Until then it shows only in the preview.
 
 ## Hosting on Cloudflare
 
