@@ -114,6 +114,11 @@
   ],
   "projects": [
     {
+      "title": "Ebb Pulse, for Apple Watch",
+      "text": "A breathing app you feel rather than watch: taps on the wrist guide each breath in and out, and silence means hold, so you can close your eyes. Calm, box and 4-7-8 breathing or your own pattern, live heart rate, a daily goal, and everything stays on the Watch.",
+      "status": "confirmed"
+    },
+    {
       "title": "Data to shareable reports, for an NGO",
       "text": "A web app built for an NGO: staff upload their data, and the app turns it into PDF reports they can share.",
       "status": "confirmed"
@@ -122,11 +127,6 @@
       "title": "Learning meter, Duolingo-style",
       "text": "An iPhone app that teaches children poetic meter through short games. I took it to a beta with real users, then stopped: the beta showed the demand wasn't there before more was spent on it.",
       "status": "confirmed"
-    },
-    {
-      "title": "Breathe, for Apple Watch",
-      "text": "Add what it does, who it is for, and whether it is on the App Store.",
-      "status": "pending"
     }
   ],
   "teaching": [
