@@ -51,7 +51,7 @@ Copy `content/page-template.md` into `content/pages/` and name it like the addre
 
 ## On the record
 
-`content/archive.json` holds every dated event. All of them are shown in one list, "On the record", on the home page and the Story page: newest year first, with that year's events together. There are no separate archive pages. An entry is public only when `status` is `confirmed`, its `check` question is answered and emptied, `added` holds the date it went on the site (for example `2026-12-20`), and `when` contains a year. Until then it shows only in the preview.
+`content/archive.json` holds every dated event. The Story page shows all of them in one list, "On the record": newest year first, with that year's events together. The home page shows only the entries with `"highlight": true` (six for now), and links to the full list. There are no separate archive pages. An entry is public only when `status` is `confirmed`, its `check` question is answered and emptied, `added` holds the date it went on the site (for example `2026-12-20`), and `when` contains a year. Until then it shows only in the preview.
 
 ## Hosting on Cloudflare
 

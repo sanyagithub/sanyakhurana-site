@@ -230,10 +230,13 @@ const scanned = c.hero.words.map((word, w) =>
     `<span class="syl ${stress ? "up" : "down"}${footEnd && w < c.hero.words.length - 1 ? " foot" : ""}">${esc(text)}</span>`).join("")}</span>`).join(" ");
 
 const showWhen = (e) => !/^(19|20)\d\d$/.test(e.when.trim());
-const record = `<ol class="record">${recordYears.map((y) =>
+const recordList = (years) => `<ol class="record">${years.map((y) =>
   `<li><h3 class="year">${esc(y.year)}</h3><ul>${y.entries.map((e) =>
     `<li><h4>${esc(e.title)}${tag(e)}</h4>${showWhen(e) ? `<p class="date">${esc(e.when)}</p>` : ""}<p>${esc(e.text)}${e.url ? ` <a href="${esc(e.url)}" rel="noopener">${esc(e.linkText)}</a>` : ""}</p>${
       PREVIEW && e.check ? `<p class="check-note">Please check: ${esc(e.check)}</p>` : ""}</li>`).join("")}</ul></li>`).join("")}</ol>`;
+const record = recordList(recordYears);
+// The home page shows only the entries marked "highlight", and links to the full list on the Story page.
+const highlights = recordList(recordYears.map((y) => ({ ...y, entries: y.entries.filter((e) => e.highlight) })).filter((y) => y.entries.length));
 
 page({
   path: "/", title: "Home",
@@ -263,7 +266,7 @@ page({
 <section class="band" id="started"><h2>What I’ve started</h2>
   <ul class="started">${live(c.started).map((x) => `<li><h3>${esc(x.title)}${tag(x)}</h3><p>${esc(x.text)} ${ext(x.link, x.linkText)}</p></li>`).join("")}</ul>
 </section>
-<section class="band"><h2>On the record</h2>${record}</section>
+<section class="band"><h2>On the record</h2>${highlights}<p><a href="/story/#record">See the full record</a></p></section>
 <section class="say">
   <blockquote><p>“Assume you’re qualified. Don’t underplay your hand.”</p><footer>Sanya, to women applying for roles, in ${ext("adobeStory", "Adobe Life, 2018")}</footer></blockquote>
 </section>
@@ -309,7 +312,7 @@ page({
 <p>In 2014 her father gave her Sheryl Sandberg's book <i>Lean In</i>. It led her to start a circle on campus, and then to co-found Lean In India, an independent organisation affiliated with LeanIn.Org, so that women could start circles of their own.</p>
 <p>She writes, speaks and sings Hindustani classical music. Today she is building Poetcraft with the poet Annie Finch, and is co-director of the ${ext("poetryWitch", "Poetry Witch community")}.</p>
 </section>
-<section class="band"><h2>On the record</h2>${record}</section>`,
+<section class="band" id="record"><h2>On the record</h2>${record}</section>`,
 });
 
 page({

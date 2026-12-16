@@ -48,7 +48,8 @@
       "linkText": "TEDx description",
       "check": "",
       "added": "2026-12-16",
-      "status": "confirmed"
+      "status": "confirmed",
+      "highlight": true
     },
     {
       "when": "2017",
@@ -78,7 +79,8 @@
       "linkText": "Google’s announcement",
       "check": "",
       "added": "2026-12-05",
-      "status": "confirmed"
+      "status": "confirmed",
+      "highlight": true
     },
     {
       "when": "2017",
@@ -98,7 +100,8 @@
       "linkText": "Watch the talk",
       "check": "",
       "added": "2026-12-05",
-      "status": "confirmed"
+      "status": "confirmed",
+      "highlight": true
     },
     {
       "when": "14 July 2018",
@@ -128,7 +131,8 @@
       "linkText": "See the book",
       "check": "",
       "added": "2026-12-05",
-      "status": "confirmed"
+      "status": "confirmed",
+      "highlight": true
     },
     {
       "when": "April 2019",
@@ -178,7 +182,8 @@
       "linkText": "Loudest on the release",
       "check": "",
       "added": "2026-12-05",
-      "status": "confirmed"
+      "status": "confirmed",
+      "highlight": true
     },
     {
       "when": "October 2024",
@@ -208,7 +213,8 @@
       "linkText": "Read the essay",
       "check": "",
       "added": "2026-12-05",
-      "status": "confirmed"
+      "status": "confirmed",
+      "highlight": true
     }
   ]
 }
