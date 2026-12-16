@@ -68,3 +68,4 @@ Sourced from public pages, not confirmed by her. Easy to change in `content/cont
 
 - 7 Dec 2026: Search Console domain property sanyakhurana.com linked to GA4 property 567528159 (web stream sanyakhurana.com). Undo: GA4 Admin > Product links > Search Console links > delete link.
 - 7 Dec 2026: GA4 event data retention changed from 2 to 14 months (RK). Undo: Admin > Data collection and modification > Data retention.
+- 16 Dec 2026: source committed and pushed to the private repo https://github.com/oldyor/sanyakhurana-site. sanyagithub (her account) invited with write access; admin is not possible on a personal-account repo.
