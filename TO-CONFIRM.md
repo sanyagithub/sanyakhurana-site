@@ -75,3 +75,7 @@ Ask Sanya:
 - Lean In India: 4,000 members in 2019 (YourStory), later 10,000. "Co-founded" kept, as in the interviews.
 - The Palo Alto conference was the Regional Leaders Conference in 2016; it is now the Network Leaders Conference.
 - Location shown as Delhi NCR.
+- "On the record": the home page shows ten highlights, mixing her biggest moments with one from each side of her work, Adobe included; the full list stays on the Story page. Change the picks with `"highlight": true` in `content/archive.json`.
+- Work, on the Build page: the NGO reports app (NGO not named) and the meter app for children (beta tested, then stopped). 
+  - Ebb Pulse, the Apple Watch app, described from its own page (github.com/sanyagithub/ebbpulse).
+  - Ebb Pulse is not on the App Store yet (16 December 2026); the site says so. Add the link to `site.json` (`appStore`) when it is.

@@ -50,13 +50,17 @@ await step("fonts come from this site only", () => {
   assert.doesNotMatch(files, /fonts\.(googleapis|gstatic)/);
   for (const [, u] of fs.readFileSync("dist/assets/styles.css", "utf8").matchAll(/url\("(\/[^"]+)"\)/g)) assert.ok(fs.existsSync("dist" + u), u);
 });
-await step("the record shows every confirmed entry, newest first, and notes never go public", () => {
+await step("the Story page shows every confirmed entry, the home page the highlights, newest first, and notes never go public", () => {
   const data = JSON.parse(fs.readFileSync("content/archive.json"));
   const all = html.map((f) => fs.readFileSync(f, "utf8")).join(" ");
   assert.doesNotMatch(all, /check-note|Please check:/);
   assert.ok(!all.includes('href="/archive/'));
-  const home = fs.readFileSync("dist/index.html", "utf8");
+  const home = fs.readFileSync("dist/story/index.html", "utf8");
   const shown = data.entries.filter((e) => e.status !== "pending");
+  const front = fs.readFileSync("dist/index.html", "utf8");
+  const h4s = (t) => [...t.matchAll(/<h4>/g)].length;
+  assert.equal(h4s(front), shown.filter((e) => e.highlight).length, "home shows only the highlights");
+  assert.ok(front.includes('href="/story/#record"'));
   const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   for (const e of shown) assert.ok(home.includes(`<h4>${esc(e.title)}`), e.title);
   const years = [...home.matchAll(/<h3 class="year">(\d{4})<\/h3>/g)].map((m) => +m[1]);
