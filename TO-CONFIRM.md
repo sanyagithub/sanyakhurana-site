@@ -24,8 +24,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 
 ## Confirmed 16 December 2026, now on the site
 - GHCI scholarship, 2015. Facebook Grace Hopper Conference scholarship, 2016.
-- Invited to the Lean In Network Leaders Conference in Palo Alto in 2016 (met Sheryl Sandberg), 2017 and 2023.
-- [ ] Did you also meet Sheryl Sandberg in 2017 and 2023? The site says so only for 2016.
+- Invited to the Lean In Network Leaders Conference in Palo Alto in 2016, 2017 and 2023, and met Sheryl Sandberg each time.
 - [ ] Any link for the Facebook scholarship and the 2023 conference? Both are shown without one.
 
 ## Hidden until you confirm (`status: pending`)
@@ -46,7 +45,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 
 ## Left out for lack of proof
 - Winning a hackathon.
-- Personal connections with Susan Cain or others. (Meeting Sheryl Sandberg at the 2016 Lean In Network Leaders Conference: confirmed by Sanya, 16 December 2026, and now on the site.)
+- Personal connections with Susan Cain or others. (Meeting Sheryl Sandberg at the Lean In Network Leaders Conference in 2016, 2017 and 2023: confirmed by Sanya, 16 December 2026, and now on the site.)
 - Praise from Annie Finch (ask for two lines she approves).
 - Years at Adobe specifically (send start and end years).
 
