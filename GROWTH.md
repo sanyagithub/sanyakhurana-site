@@ -115,3 +115,51 @@ What it means:
 - Do not write for "women in tech": too broad and held by large sites.
 - Germany: no phrase here is large enough to justify German pages for search. Keep the one or two pages for people she brings herself; revisit with Search Console data.
 - Trends is relative data. Treat this as a direction to check, not a forecast.
+
+## Weekly growth check (from 17 December 2026)
+Goal: SEO, AEO, GEO, `llms.txt` and schema keep working, and we notice the week one breaks. Her sessions now edit and merge too, so a page change can silently drop a title, a schema block or a link.
+
+**Automatic, every Monday (no login):** `node tools/growthcheck.mjs`. It reads the live site through Cloudflare's own resolver and checks, for every page in the sitemap: status 200, one h1, unique title and description, canonical, sharing tags, image alt text, valid JSON-LD with a Person and at least two sameAs links, FAQ markup on the home page, broken internal links, plus robots.txt, sitemap, `llms.txt` links, AI crawlers not blocked, and that no unapproved draft is live. Exit code 1 means a FAIL.
+
+**By hand, weekly (needs RK's Chrome, read-only):**
+1. Search Console, Performance: last 28 days, by country and by query. Note impressions, clicks, and any query that is not her name.
+2. Search Console, Pages: how many of the pages are indexed. Anything "discovered, not indexed" after 4 weeks needs a closer look.
+3. Search Console, the AI Overviews and AI Mode view (new 1 December 2026).
+4. GA4: users by country, first user source, and whether `write_click` appears.
+
+**What "working" means, in order (numbers will be small; the order matters):**
+- Stage 0, now: check shows 0 FAIL; all pages indexed; searching her full name shows the site.
+- Stage 1, about weeks 2 to 6: impressions appear for her name and for the first article's phrase.
+- Stage 2: the first clicks from UK, Germany or the Netherlands; the first referral from an event or organiser page.
+Nothing here promises rankings. AI answer tools (GEO) cannot be measured directly yet: we check that she is findable and quotable, and read Search Console's AI view.
+
+**Today's result (17 Dec):** 0 fail, 4 warn: Learn (86 words) and Books (70 words) are thin; the Privacy description is 43 characters; no article is published. The 8 live pages are right: her 16 December change replaced the year pages with one list.
+
+## Europe traffic plan (draft, 17 December 2026)
+Honest start: a new personal site has no search standing. European visitors will come first from people who already have her name (organisers, collaborators, readers of Annie Finch's Substack), then from narrow topics where she has proof. Trends (6 December) said: scansion has some UK interest, the founder and mentor phrases are too small to measure, "women in tech" is held by big sites. So the plan is narrow and patient.
+
+**Three European readers**
+1. People checking her out (event organisers, hiring teams): need a clear story page, an events record and proof. Mostly in place; thin pages need depth.
+2. Learners of poetry meter, strongest in the UK: the scansion article.
+3. Engineers and founders building with AI or apps in the EU (Netherlands, Germany, UK): articles on practical EU rules and reliability, and her app work once she can name it.
+
+**Blogs: one every two to three weeks, each on the site first**
+Each opens with the direct answer in two lines, has a short Q&A and one real example from her. Queue:
+1. How to scan a line of iambic pentameter (written; waits for her yes and answers to its notes).
+2. The EU rule on marking AI-made content, as an engineering list (needs her view; re-check every date against the Commission page before publishing).
+3. What meter teaches about building software that listens (draft exists).
+Hold: "starting a circle" (India-first) and the founders' AI piece (needs a real project behind it).
+
+**Social: one main channel**
+- LinkedIn is the channel for European professionals. At most one post a week, 1 to 2 days after the site version, a shorter text, the link in the first comment with `?utm_source=linkedin&utm_medium=social&utm_campaign=<article>`. She writes or edits and clicks Publish.
+- Visibility without pitching: follow, comment and share on the organiser pages listed in her "Things to watch and follow" page.
+- Substack: only after an article is indexed, as a shortened copy linking back (as above).
+- Facebook and Instagram stay for her community; they are not part of the Europe plan.
+
+**Other doors in:** event speaker pages and listings, Annie Finch's essay page if she agrees, Topmate, Goodreads, a GitHub README for any open code, the App Store page when it exists.
+
+**Language:** British spelling in the English pages. German pages only when Search Console shows German impressions; her own checked German only.
+
+**Measure (8 weeks):** pages indexed, impressions for her name, impressions and clicks for the first article's phrase, sessions from UK, Germany, Netherlands and France in GA4, the first referral from an event page. Review at 8 weeks and cut what did nothing.
+
+**Limits:** her time (about two hours a week at most), her voice, nothing claimed that she has not confirmed, each platform's own rules, and no automated posting.
