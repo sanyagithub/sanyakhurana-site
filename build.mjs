@@ -44,6 +44,8 @@ function markdown(src) {
     if (block.startsWith("### ")) return `<h3>${inline(block.slice(4))}</h3>`;
     if (block.startsWith("## ")) return `<h2>${inline(block.slice(3))}</h2>`;
     if (block.startsWith("- ")) return `<ul>${block.split("\n").map((l) => `<li>${inline(l.replace(/^- /, ""))}</li>`).join("")}</ul>`;
+    if (/^1\. /.test(block)) return `<ol>${block.split("\n").map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
+    if (block.startsWith("> ")) return `<blockquote><p>${inline(block.replace(/^> ?/gm, "").replace(/\n/g, " "))}</p></blockquote>`;
     return `<p>${inline(block.replace(/\n/g, " "))}</p>`;
   }).join("\n");
 }
