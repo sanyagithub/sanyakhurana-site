@@ -2,7 +2,7 @@
 title: One Who Acts: What the History of AI Agents Taught Me
 date: 2026-12-21
 series: Agent Notes #1
-summary: From a fifteenth-century Latin word to the agents I build today, a story I heard in my first week of Stanford’s CS329Z
+summary: From an old Latin word to the agents I build today, a story I heard in my first week of Stanford’s CS329Z
 image: /assets/one-who-acts-card.png
 imageAlt: One Who Acts: What the History of AI Agents Taught Me, with a diagram of agents in five chapters
 draft: false
