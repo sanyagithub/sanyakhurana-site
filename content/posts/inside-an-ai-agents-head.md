@@ -8,7 +8,7 @@ imageAlt: An agent thinks, acts on its world and watches what comes back: a lang
 draft: false
 ---
 
-Last week I wrote about where agents came from. This week the lecture opened the box and showed what sits inside one, and the part that held my attention longest was the agent’s habit of thinking before it acts.
+Earlier this week I wrote about where agents came from. Next, the lecture opened the box and showed what sits inside one, and the part that held my attention longest was the agent’s habit of thinking before it acts.
 
 ## Five parts, one loop
 
