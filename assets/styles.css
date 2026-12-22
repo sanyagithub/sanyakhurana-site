@@ -211,6 +211,13 @@ body > footer li a { display: inline-block; padding: .6rem 0; }
   .voices ul { grid-template-columns: repeat(3, 1fr); }
   .page-head { background-position: right 3rem top -3rem; background-size: 11rem; }
   .page-head h1, .page-head .lead { max-width: 36rem; }
+  /* a post on a wide screen: one centred column, larger type; the title keeps clear of the feather */
+  article.prose { font-size: 1.375rem; }
+  article.prose > :not(.page-head) { margin-inline: max(var(--gutter), calc(50% - 24rem)); max-width: 48rem; }
+  article.prose > .page-head { padding-inline: max(var(--gutter), calc(50% - 24rem)) max(15rem, calc(50% - 24rem)); }
+  article.prose .page-head :is(h1, .lead) { max-width: none; }
+  article.prose h1 { font-size: 3.75rem; }
+  article.prose h2 { font-size: 2.25rem; }
 }
 @media (min-width: 64rem) {
   .menu-button, .js .menu-button { display: none; }
