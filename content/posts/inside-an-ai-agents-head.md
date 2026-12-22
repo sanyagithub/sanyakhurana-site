@@ -47,7 +47,7 @@ The lecture then walked through a few ways agents can improve their own thinking
 3. **Multi-agent debate.** Several agents work on the same problem and refine their answers by listening to each other.
 4. **An orchestrator.** One lead agent breaks a big task into pieces and hands each piece to a specialist, then brings their work together.
 
-The last two are close to home for me, because Poetcraft, my own research project and app, uses both together: several agents work on the problem, and an orchestrator coordinates them and brings their work into one result.
+The last two are close to home for me, because Poetcraft, the research project and app I’m building with the poet Annie Finch, uses both together: several agents work on the problem, and an orchestrator coordinates them and brings their work into one result.
 
 > **Reflexion:** fail, write yourself a note about why, and try again with that note in hand.
 
