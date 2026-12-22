@@ -26,8 +26,21 @@ const inline = (s) =>
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
+// Width and height from a PNG's header, so the page does not jump while the picture loads.
+function pngSize(src) {
+  const file = path.join(ROOT, src);
+  if (!src.startsWith("/assets/") || !fs.existsSync(file)) throw new Error(`image ${src}: put the file in assets/ and write its path as /assets/name.png`);
+  if (!src.endsWith(".png")) return "";
+  const b = fs.readFileSync(file);
+  return ` width="${b.readUInt32BE(16)}" height="${b.readUInt32BE(20)}"`;
+}
+
 function markdown(src) {
   return src.trim().split(/\n{2,}/).map((block) => {
+    const img = block.match(/^!\[([^\]]+)\]\(([^)\s]+)\)$/);
+    // The picture links to itself, so a phone reader can open it full size.
+    if (img) return `<figure><a href="${esc(img[2])}"><img src="${esc(img[2])}" alt="${esc(img[1])}"${pngSize(img[2])}></a></figure>`;
+    if (block === "---") return "<hr>";
     if (block.startsWith("### ")) return `<h3>${inline(block.slice(4))}</h3>`;
     if (block.startsWith("## ")) return `<h2>${inline(block.slice(3))}</h2>`;
     if (block.startsWith("- ")) return `<ul>${block.split("\n").map((l) => `<li>${inline(l.replace(/^- /, ""))}</li>`).join("")}</ul>`;
@@ -60,6 +73,7 @@ function load(dir, required) {
 }
 
 const posts = load("content/posts", ["title", "date", "summary"]).sort((a, b) => b.date.localeCompare(a.date));
+for (const p of posts) if (p.image && pngSize(p.image) !== ' width="1200" height="630"') throw new Error(`${p.slug}.md: "image" (the share picture) must be a 1200 x 630 PNG`);
 
 /* ---------- her own pages (content/pages), in English or German ---------- */
 const MAIN = ["/", "/build/", "/learn/", "/story/", "/words/", "/research/", "/work-with-me/", "/privacy/"];
@@ -128,7 +142,7 @@ const person = {
 
 const pages = [];
 
-function page({ path: p, title, seo, description, body, ld = [], crumb, noindex = false, type = "website", lang = "en" }) {
+function page({ path: p, title, seo, description, body, ld = [], crumb, noindex = false, type = "website", lang = "en", image = "/assets/og.png", imageAlt = "", published = "" }) {
   const ui = UI[lang];
   const navLang = lang === "en" ? "" : ' lang="en" hreflang="en"';
   const graph = [person, ...ld];
@@ -151,7 +165,11 @@ ${site.searchConsoleToken ? `<meta name="google-site-verification" content="${es
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${abs(p)}">
-<meta property="og:image" content="${abs("/assets/og.png")}">
+<meta property="og:image" content="${abs(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : ""}
+${published ? `<meta property="article:published_time" content="${published}">` : ""}
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="${ui.locale}">
 ${(alternates[p] || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${abs(u)}">`).join("\n")}
@@ -347,9 +365,9 @@ if (posts.length) {
 <section class="band"><ul class="entries">${posts.map((p) => `<li lang="${p.lang}"><h2><a href="/journal/${p.slug}/">${esc(p.title)}</a>${p.draft ? ' <span class="pending">Draft</span>' : ""}</h2><p>${esc(p.summary)}</p></li>`).join("")}</ul></section>`,
   });
   for (const p of posts) page({
-    path: `/journal/${p.slug}/`, title: p.title, crumb: p.title, type: "article", description: p.summary, lang: p.lang,
-    ld: [{ "@type": "BlogPosting", headline: p.title, datePublished: p.date, dateModified: p.updated || p.date, image: abs("/assets/og.png"), inLanguage: p.lang, description: p.summary, author: { "@id": abs("/#sanya") }, mainEntityOfPage: abs(`/journal/${p.slug}/`) }],
-    body: `<article class="prose">${head(p.title, p.summary)}<p class="date">${postDate(p)}</p>${p.html}</article>`,
+    path: `/journal/${p.slug}/`, title: p.title, crumb: p.title, type: "article", description: p.summary, lang: p.lang, image: p.image, imageAlt: p.imageAlt, published: p.date,
+    ld: [{ "@type": "BlogPosting", headline: p.title, datePublished: p.date, dateModified: p.updated || p.date, image: abs(p.image || "/assets/og.png"), inLanguage: p.lang, description: p.summary, author: { "@id": abs("/#sanya") }, mainEntityOfPage: abs(`/journal/${p.slug}/`) }],
+    body: `<article class="prose">${head(p.title, p.summary)}<p class="date">${postDate(p)}${p.series ? ` · ${esc(p.series)}` : ""}</p>${p.html}</article>`,
   });
 }
 
