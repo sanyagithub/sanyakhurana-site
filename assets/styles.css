@@ -136,6 +136,11 @@ article.prose > :not(.page-head) { margin-inline: var(--gutter); }
 article.prose > .date { margin-top: 1.75rem; }
 article.prose > figure { margin-block: 2rem; max-width: 52rem; }
 figure img { display: block; }
+article.prose > blockquote { margin-block: 1.75rem; padding: 1rem 1.25rem; background: var(--cream); border-left: 4px solid var(--blue); }
+article.prose > blockquote p { margin: 0; }
+article.prose > ol { padding-left: 1.5em; max-width: 62ch; }
+article.prose > ol li { margin-bottom: .75rem; }
+article.prose > ol li::marker { color: var(--blue); font-weight: 700; }
 article.prose > hr { margin-block: 2.5rem 1.5rem; border: 0; border-top: 1px solid var(--line); }
 .entries { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 1.5rem 3rem; }
 .entries h2, .entries h3 { margin-bottom: .3rem; }
