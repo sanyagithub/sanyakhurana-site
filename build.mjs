@@ -244,6 +244,8 @@ const list = (items) => `<ul class="entries">${items.map((i) => `<li><h3>${esc(i
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
+// Unlisted layout demos (/demo1/, /demo2/): copied as they are, not in the sitemap, noindex.
+if (fs.existsSync(path.join(ROOT, "demo"))) fs.cpSync(path.join(ROOT, "demo"), OUT, { recursive: true });
 
 const scanned = c.hero.words.map((word, w) =>
   `<span class="word">${word.map(([text, stress, footEnd]) =>
@@ -485,6 +487,12 @@ write("_headers", `/*
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/demo1/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.instagram.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/demo2/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.instagram.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 `);
 
 console.log(`${PREVIEW ? "Preview" : "Public"} build: ${pages.length} pages, ${posts.length} posts, indexable: ${indexable} -> ${path.relative(ROOT, OUT)}/`);
