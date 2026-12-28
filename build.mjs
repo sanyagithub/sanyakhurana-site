@@ -144,6 +144,25 @@ const person = {
 
 const pages = [];
 
+/* ---------- what the assistant knows (src/agent.js): the text of every public page, cut at its headings ---------- */
+const knowledge = [];
+function remember(url, title, body) {
+  const plain = (h) => h
+    .replace(/<\/(p|li|h[1-6]|figure|details|summary|label|blockquote)>/g, "\n").replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
+    .replace(/[^\S\n]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+  // Leave out the assistant's own box and the scanned line, which are not facts about her work.
+  const text = body.replace(/<section[^>]*id="ask"[\s\S]*?<\/section>/, "").replace(/<p class="verse">[\s\S]*?<\/p>/, "")
+    .replace(/<summary>([\s\S]*?)<\/summary>/g, "<h3>$1</h3>"); // each question is its own entry
+  const trail = [];
+  for (const part of text.split(/(?=<h[1-4][ >])/)) {
+    const [, level, heading, rest] = part.match(/^<h([1-4])[^>]*>([\s\S]*?)<\/h\1>([\s\S]*)$/) || [0, 1, "", part];
+    trail.length = level - 1;
+    trail[level - 1] = plain(heading); // so an entry keeps the headings above it, such as its year
+    if (plain(rest)) knowledge.push({ url, page: title, heading: trail.filter(Boolean).join(" > "), text: plain(rest) });
+  }
+}
+
 function page({ path: p, title, seo, description, body, ld = [], crumb, noindex = false, type = "website", lang = "en", image = "/assets/og.png", imageAlt = "", published = "" }) {
   const ui = UI[lang];
   const navLang = lang === "en" ? "" : ' lang="en" hreflang="en"';
@@ -217,7 +236,7 @@ ${body}
   const file = path.join(OUT, p === "/404/" ? "404.html" : path.join(p, "index.html"));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html.replace(/\n{2,}/g, "\n"));
-  if (!noindex) pages.push(p);
+  if (!noindex) { pages.push(p); remember(p, title, body); }
 }
 
 // One small sign for each side of her: braces, scansion marks, strings, an open book, a circle of people, a heart.
@@ -300,6 +319,14 @@ ${c.testimonials.length ? `<section class="band"><h2>What people say</h2>${c.tes
 });
 
 const projects = live(c.projects);
+// The assistant's chat box. Hidden until assets/agent.js runs, because it needs JavaScript.
+const askBox = `<section class="band" id="ask" hidden><h2>Ask about my work</h2>
+<p>An AI assistant searches this website and answers from what it finds. It can make mistakes, so check the pages it links to. <a href="/privacy/">How questions are handled</a></p>
+<p class="examples">${["What did Sanya do at Adobe?", "What is Poetcraft?", "How can I work with Sanya?"].map((q) => `<button class="hear" type="button">${q}</button>`).join(" ")}</p>
+<div class="chat" role="log" aria-label="Conversation"></div>
+<form class="ask"><label for="question">Your question</label><input id="question" name="question" required maxlength="300" autocomplete="off"><button class="button" type="submit">Ask</button></form>
+<script src="/assets/agent.js" defer></script>
+</section>`;
 const service = (name, description) => ({
   "@type": "Service", name, description, provider: { "@id": abs("/#sanya") },
   ...(site.areaServed.length ? { areaServed: site.areaServed } : {}),
@@ -311,6 +338,7 @@ page({
   body: `${head("Build with me", "Bring a real problem. We work out what is worth building, then build the smallest version that proves it.")}
 <section class="band"><h2>What I take on</h2>${list(live(c.services))}</section>
 ${projects.length ? `<section class="band"><h2>Work</h2>${list(projects)}</section>` : ""}
+${askBox}
 <section class="band"><h2>Where I learned the craft</h2><p class="intro">${esc(c.adobe.intro)}</p>${list(live(c.adobe.work))}<p>${esc(c.adobe.growth)} ${ext("adobeStory", "Adobe's own account")}</p><h3>Then, product</h3><p>${esc(c.adobe.after)}</p><h3>What I build with</h3><p>${esc(c.adobe.stack)}</p><p><a class="button" href="/work-with-me/?about=build">Tell me about your project</a></p></section>`,
 });
 
@@ -425,6 +453,8 @@ page({
 <section class="prose">
 <h2>When you ${site.form ? "send a note" : "write to me"}</h2>
 <p>${site.form ? "The form collects your name, email, organisation, subject, message and, if you add it, timing and budget." : "This site has no form. If you email or message me, I receive your address or profile and what you write."} It is used only to read and answer your note. It is not sold or added to a mailing list.</p>
+<h2>When you ask the assistant</h2>
+<p>Questions typed into the AI assistant on the <a href="/build/#ask">Build page</a> are sent to Cloudflare, where an open source AI model writes the answer. This site does not save the questions or answers. Your IP address is used briefly to limit how many questions one visitor can send. Please leave out private details.</p>
 <h2>Who is responsible</h2>
 <p>Sanya Khurana, ${esc(site.city)}, India, decides how these details are used.${site.privacyEmail ? ` Privacy questions: <a href="mailto:${esc(site.privacyEmail)}">${esc(site.privacyEmail)}</a>.` : ""}</p>
 <h2>Why it may be used</h2>
@@ -458,6 +488,7 @@ const write = (f, s) => fs.writeFileSync(path.join(OUT, f), s);
 write("robots.txt", indexable ? `User-agent: *\nAllow: /\nSitemap: ${abs("/sitemap.xml")}\n` : "User-agent: *\nDisallow: /\n");
 if (indexable && site.indexNowKey) write(`${site.indexNowKey}.txt`, site.indexNowKey);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => { const post = posts.find((x) => p === `/journal/${x.slug}/`); const mod = post ? post.updated || post.date : own.find((x) => x.path === p)?.updated; return `<url><loc>${abs(p)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ""}</url>`; }).join("\n")}\n</urlset>\n`);
+write("knowledge.json", JSON.stringify(knowledge));
 write("llms.txt", `# ${site.name}
 
 > ${c.faq[0].a}

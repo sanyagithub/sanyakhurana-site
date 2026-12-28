@@ -1,6 +1,6 @@
 # sanyakhurana.com
 
-A small static site with one Cloudflare Worker for the enquiry form. No packages to install.
+A small static site with one Cloudflare Worker for the enquiry form and the assistant. No packages to install.
 
 ```bash
 node build.mjs
@@ -54,6 +54,33 @@ Copy `content/page-template.md` into `content/pages/` and name it like the addre
 ## On the record
 
 `content/archive.json` holds every dated event. The Story page shows all of them in one list, "On the record": newest year first, with that year's events together. The home page shows only the entries with `"highlight": true` (six for now), and links to the full list. There are no separate archive pages. An entry is public only when `status` is `confirmed`, its `check` question is answered and emptied, `added` holds the date it went on the site (for example `2026-12-20`), and `when` contains a year. Until then it shows only in the preview.
+
+## The assistant on the Build page
+
+A visitor asks a question. An open source model (Gemma 4) decides what to look up, the code searches this website, and the model answers only from what was found. The visitor sees the search, the answer and links to the pages.
+
+| Part | File |
+|---|---|
+| The rules, the one tool (`search_website`) and the agent's steps | `src/agent.js` |
+| The chat box | `assets/agent.js`, and `askBox` in `build.mjs` |
+| What it knows: the text of every public page, made fresh by each build | `dist/knowledge.json`, from `remember` in `build.mjs` |
+| Running it on your own computer | `tools/local.mjs` |
+
+- To teach it something, put it on the website and deploy. Drafts and `pending` items are never included.
+- When the search finds nothing, the code answers "I couldn't find that on this website", whatever the model says. When it finds something related, the model is told to use only that. This makes invented answers unlikely, not impossible.
+- Questions and answers are not saved by this site. One visitor can ask about 10 questions a minute (`ratelimits` in `wrangler.jsonc`).
+
+Try it on your computer (needs Node 22 and [Ollama](https://ollama.com); the model is a download of several GB and needs about 16 GB of memory):
+
+```bash
+ollama pull gemma4:e4b
+```
+
+```bash
+npm run local
+```
+
+Then open http://localhost:4175/build/#ask. The live site uses a larger Gemma 4 (`MODEL` in `src/agent.js`) on Cloudflare Workers AI, so try the same questions again after a deploy.
 
 ## Hosting on Cloudflare
 

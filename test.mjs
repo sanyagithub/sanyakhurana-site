@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { NOT_FOUND, search } from "./src/agent.js";
 import worker from "./src/worker.js";
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -157,5 +158,52 @@ await step("line breaks cannot reach the subject", async () => {
   const f = fake();
   await post({ ...good, name: "A\r\nBcc: x@y.z" }, f.env);
   assert.doesNotMatch(f.sent[0].subject, /[\r\n]/);
+});
+
+/* ---------- the assistant, with a stand-in for the model ---------- */
+const knowledge = JSON.parse(fs.readFileSync("dist/knowledge.json"));
+const says = (content) => ({ choices: [{ message: { content } }] });
+const looksUp = (query) => ({ choices: [{ message: { content: "", tool_calls: [{ id: "1", function: { name: "search_website", arguments: JSON.stringify({ query }) } }] } }] });
+const askWith = async (replies, body = { question: "What is Poetcraft?" }, extra = {}, headers = {}) => {
+  const calls = [];
+  const env = { ASSETS: { fetch: async () => Response.json(knowledge) }, AI: { run: async (_m, input) => { calls.push(structuredClone(input)); return replies.shift(); } }, ...extra };
+  const res = await worker.fetch(new Request("https://example.test/api/ask", { method: "POST", headers, body: JSON.stringify(body) }), env);
+  return { status: res.status, data: await res.json(), calls };
+};
+
+await step("the assistant knows every public page, and no unconfirmed item", () => {
+  const known = new Set(knowledge.map((k) => k.url));
+  for (const [, u] of fs.readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) assert.ok(known.has(u), u);
+  const text = JSON.stringify(knowledge);
+  const content = JSON.parse(fs.readFileSync("content/content.json"));
+  for (const i of Object.values(content).filter(Array.isArray).flat().filter((x) => x.status === "pending")) assert.ok(!text.includes(i.text || i.a), i.title || i.q);
+  assert.doesNotMatch(text, /Ask about my work|<\/?[a-z]+>|&amp;/);
+});
+await step("its search finds the right page", () => {
+  for (const [q, url] of [["Poetcraft", "/research/"], ["breathing app Apple Watch", "/build/"], ["books", "/words/"], ["apps", "/build/"], ["mentoring for women", "/learn/"], ["ReAct loop agent", "/journal/inside-an-ai-agents-head/"]])
+    assert.ok(search(knowledge, q).some((k) => k.url === url), q);
+  assert.deepEqual(search(knowledge, "zebra xylophone"), []);
+});
+await step("it searches, answers, and shows the search and the pages", async () => {
+  const { data, calls } = await askWith([looksUp("Poetcraft app"), says("An app in development.")]);
+  assert.deepEqual(data.searches, ["Poetcraft app"]);
+  assert.equal(data.answer, "An app in development.");
+  assert.ok(data.sources.length);
+  assert.match(calls[1].messages.at(-1).content, /Annie Finch/);
+});
+await step("it cannot answer without searching, or when nothing is found", async () => {
+  const skipped = await askWith([says("I just know this."), says("Answer from the search.")]);
+  assert.deepEqual([skipped.data.searches, skipped.data.answer], [["What is Poetcraft?"], "Answer from the search."]);
+  for (const replies of [[looksUp("zebra"), says("She loves zebras.")], [looksUp("Poetcraft"), says("NOT_FOUND")], [looksUp("a"), looksUp("b"), looksUp("c")]])
+    assert.equal((await askWith(replies)).data.answer, NOT_FOUND);
+});
+await step("bad, foreign and too many questions never reach the model, and a failure is admitted", async () => {
+  for (const [status, ...args] of [[400, { question: "" }], [400, { question: "x".repeat(301) }], [400, null], [403, undefined, {}, { Origin: "https://evil.example" }], [429, undefined, { ASK_LIMIT: { limit: async () => ({ success: false }) } }]]) {
+    const r = await askWith([], ...args);
+    assert.deepEqual([r.status, r.calls.length], [status, 0]);
+  }
+  const log = console.error; console.error = () => {};
+  assert.equal((await askWith([], undefined, { AI: undefined })).status, 503);
+  console.error = log;
 });
 console.log("All checks passed.");

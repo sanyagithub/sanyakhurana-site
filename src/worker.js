@@ -1,8 +1,11 @@
-// Handles the enquiry form. Everything else is served from dist/ as static files.
+// Handles the enquiry form and the assistant (agent.js). Everything else is served from dist/ as static files.
 // Bindings (set up in wrangler.jsonc / the Cloudflare dashboard):
 //   ENQUIRIES  KV namespace that keeps each note for 12 months
 //   EMAIL      send_email binding, with MAIL_FROM and MAIL_TO variables
 //   TURNSTILE_SECRET  optional spam check
+//   AI, ASK_LIMIT  the assistant's model, and its limit on questions per visitor
+import { ask } from "./agent.js";
+
 const ABOUT = ["build", "learn", "speak", "research", "creative"];
 const LIMITS = { name: 100, email: 200, organisation: 150, message: 4000, budget: 200 };
 
@@ -83,6 +86,10 @@ export default {
     if (new URL(request.url).pathname === "/api/enquiry") {
       if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
       return enquiry(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/ask") {
+      if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
+      return ask(request, env);
     }
     return env.ASSETS.fetch(request);
   },
