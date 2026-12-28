@@ -188,6 +188,8 @@ details p { margin: 0 0 1rem; }
 .searched { font: italic 400 1.05rem/1.45 var(--display); color: var(--soft); }
 .reply { padding: 1rem 1.25rem; background: var(--cream); border-left: 4px solid var(--blue); white-space: pre-line; }
 .chat .pages { margin-top: .6rem; font-size: 1rem; }
+.ask[hidden], .examples[hidden] { display: none; }
+.limit { margin-top: 1.25rem; font-weight: 500; }
 .ask { display: grid; grid-template-columns: 1fr auto; gap: .4rem .75rem; max-width: 52rem; margin-top: 1.25rem; }
 .ask label { grid-column: 1 / -1; font-weight: 500; }
 .ask input { width: 100%; min-height: 52px; font: inherit; padding: .6rem .9rem; background: #fff; color: var(--ink); border: 1px solid #8d7d6d; border-radius: 10px; }

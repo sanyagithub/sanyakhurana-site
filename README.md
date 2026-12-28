@@ -68,7 +68,7 @@ A visitor asks a question. An open source model (Gemma 4) decides what to look u
 
 - To teach it something, put it on the website and deploy. Drafts and `pending` items are never included.
 - When the search finds nothing, the code answers "I couldn't find that on this website", whatever the model says. When it finds something related, the model is told to use only that. This makes invented answers unlikely, not impossible.
-- Questions and answers are not saved by this site. One visitor can ask about 10 questions a minute (`ratelimits` in `wrangler.jsonc`).
+- Questions and answers are not saved by this site. Each visitor has 5 questions (`LIMIT` in `assets/agent.js`), then sees your email address. That count lives in their browser, so clearing it starts again. The server also allows at most about 10 questions a minute from one visitor (`ratelimits` in `wrangler.jsonc`).
 
 Try it on your computer (needs Node 22 and [Ollama](https://ollama.com); the model is a download of several GB and needs about 16 GB of memory):
 

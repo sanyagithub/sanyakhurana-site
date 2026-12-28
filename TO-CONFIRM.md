@@ -45,7 +45,7 @@ Added 5 December 2026: check both German drafts in `content/pages/`; say your Ge
 - [ ] Do Annie Finch and you agree that any part of Poetcraft may be open source?
 
 ## Left out for lack of proof
-- Winning a hackathon.
+- Winning a hackathon: confirmed by Sanya, 28 December 2026, and now on the site.
 - Personal connections with Susan Cain or others. (Meeting Sheryl Sandberg at the Lean In Network Leaders Conference in 2016, 2017 and 2023: confirmed by Sanya, 16 December 2026, and now on the site.)
 - Praise from Annie Finch (ask for two lines she approves).
 - Adobe: added 16 December 2026 from Sanya's account (intern 2016, MTS 1 and MTS 2 in 2017, Computer Scientist 1 in January 2020, and six pieces of work on the Build page). Still to send:

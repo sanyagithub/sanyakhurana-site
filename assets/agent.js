@@ -7,6 +7,16 @@
   const asked = [];
   box.hidden = false;
 
+  // Each visitor has 5 answers, counted in their own browser. After that, the email address takes the form's place.
+  const LIMIT = 5;
+  const used = () => Number(localStorage.getItem("questions") || 0);
+  const checkLimit = () => {
+    const over = used() >= LIMIT;
+    form.hidden = box.querySelector(".examples").hidden = over;
+    box.querySelector(".limit").hidden = !over;
+  };
+  checkLimit();
+
   // Text is always added as text, never as HTML.
   const add = (parent, tag, className, text) => {
     const el = document.createElement(tag);
@@ -18,7 +28,7 @@
   const link = (parent, href, text) => { add(parent, "a", "", text).href = href; };
 
   async function send(question) {
-    if (!question || button.disabled) return;
+    if (!question || button.disabled || used() >= LIMIT) return;
     button.disabled = true;
     form.question.value = "";
     add(log, "p", "asked", question);
@@ -34,6 +44,8 @@
       if (!data.found) link(pages, "/work-with-me/", "Write to Sanya");
       data.sources.forEach((s, i) => { if (i) pages.append(", "); link(pages, s.url, s.title); });
       asked.push(question);
+      localStorage.setItem("questions", used() + 1);
+      checkLimit();
     } catch (e) {
       wait.textContent = `${e instanceof SyntaxError || e instanceof TypeError ? "The assistant is not available right now." : e.message} `;
       link(wait, "/work-with-me/", "Write to Sanya");

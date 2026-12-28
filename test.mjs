@@ -25,7 +25,7 @@ await step("no unconfirmed item or draft in the public build", () => {
 });
 await step("claims without proof are absent", () => {
   const all = html.map((f) => fs.readFileSync(f, "utf8")).join(" ");
-  assert.doesNotMatch(all, /Susan Cain|hackathon winner|won (a|the) hackathon|friend of|34 years|\+91/i);
+  assert.doesNotMatch(all, /Susan Cain|friend of|34 years|\+91/i);
 });
 await step("every page has one h1, a description, canonical and valid JSON-LD", () => {
   for (const f of html) {

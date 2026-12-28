@@ -324,6 +324,7 @@ const askBox = `<section class="band" id="ask" hidden><h2>Ask about my work</h2>
 <p>An AI assistant searches this website and answers from what it finds. It can make mistakes, so check the pages it links to. <a href="/privacy/">How questions are handled</a></p>
 <p class="examples">${["What did Sanya do at Adobe?", "What is Poetcraft?", "How can I work with Sanya?"].map((q) => `<button class="hear" type="button">${q}</button>`).join(" ")}</p>
 <div class="chat" role="log" aria-label="Conversation"></div>
+<p class="limit" hidden>You have used your 5 questions. For anything more, please write me an email: <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></p>
 <form class="ask"><label for="question">Your question</label><input id="question" name="question" required maxlength="300" autocomplete="off"><button class="button" type="submit">Ask</button></form>
 <script src="/assets/agent.js" defer></script>
 </section>`;
@@ -454,7 +455,7 @@ page({
 <h2>When you ${site.form ? "send a note" : "write to me"}</h2>
 <p>${site.form ? "The form collects your name, email, organisation, subject, message and, if you add it, timing and budget." : "This site has no form. If you email or message me, I receive your address or profile and what you write."} It is used only to read and answer your note. It is not sold or added to a mailing list.</p>
 <h2>When you ask the assistant</h2>
-<p>Questions typed into the AI assistant on the <a href="/build/#ask">Build page</a> are sent to Cloudflare, where an open source AI model writes the answer. This site does not save the questions or answers. Your IP address is used briefly to limit how many questions one visitor can send. Please leave out private details.</p>
+<p>Questions typed into the AI assistant on the <a href="/build/#ask">Build page</a> are sent to Cloudflare, where an open source AI model writes the answer. This site does not save the questions or answers. Your browser remembers only how many you have asked, because each visitor has 5. Your IP address is used briefly to limit how many questions one visitor can send. Please leave out private details.</p>
 <h2>Who is responsible</h2>
 <p>Sanya Khurana, ${esc(site.city)}, India, decides how these details are used.${site.privacyEmail ? ` Privacy questions: <a href="mailto:${esc(site.privacyEmail)}">${esc(site.privacyEmail)}</a>.` : ""}</p>
 <h2>Why it may be used</h2>

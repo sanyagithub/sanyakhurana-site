@@ -18,7 +18,7 @@ Plain, warm, exact, quietly confident. First person on her own pages. No hype wo
 1. Publish a fact only with a public source or her written confirmation. Otherwise mark it `pending`.
 2. No invented clients, numbers, quotes, awards or stories.
 3. Name another person only for a documented connection, and quote them only with their permission. Do not describe anyone as her friend.
-4. Say "built at" a hackathon unless there is proof of a win.
+4. Say "built at" a hackathon unless there is proof of a win or her confirmation. She confirmed winning the Fleak hackathon (October 2024) on 28 December 2026.
 5. Poetcraft is in development. Do not call it launched or "the first".
 6. No age, phone, home address, family details or health details beyond what her own published book says.
 7. For anyone under 18, contact goes through a parent, guardian or school.
