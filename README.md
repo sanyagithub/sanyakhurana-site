@@ -36,7 +36,7 @@ runs the checks. Run it before every deploy.
 - An item marked `"status": "pending"` is hidden from the public site. Change it to `"confirmed"` when it is true and you are happy to say it publicly.
 - A post is public only with `draft: false`. The build refuses to publish a post that still has a `[Sanya: ...]` note.
 - Posts can also use numbered lists (`1. `, one item per line) and highlighted quotes (`> `).
-- Pictures in a post: put the file in `assets/`, then write `![what it shows](/assets/name.png)` on its own line. Optional front matter: `series`, and `image` with `imageAlt` for the picture shown when the link is shared (a 1200 x 630 PNG in `assets/`; without it the site's own is used).
+- Pictures in a post: put the file in `assets/`, then write `![what it shows](/assets/name.png)` on its own line. Optional front matter: `series`, `tags`, `description` (for search engines and shared links, when it should differ from `summary`), and `image` with `imageAlt` for the picture shown when the link is shared (a 1200 x 630 PNG in `assets/`; without it the site's own is used).
 - Photo: put the file in `assets/`, then set `"photo": "/assets/your-file.jpg"`.
 - Testimonials: add `{ "quote": "...", "by": "name, role" }` to `testimonials`, only with that person's written permission.
 - The headline's syllables and stresses are in `hero.words`: `[text, stressed, ends a foot]`. If you change the line, scan it again, and redraw the share image with `tools/og.py`.

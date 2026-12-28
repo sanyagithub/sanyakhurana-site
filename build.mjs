@@ -36,7 +36,8 @@ function pngSize(src) {
 }
 
 function markdown(src) {
-  return src.trim().split(/\n{2,}/).map((block) => {
+  // an indented paragraph after a blank line belongs to the list item above it
+  return src.trim().split(/\n{2,}(?!\s*\n| {2,}\S)/).map((block) => {
     const img = block.match(/^!\[([^\]]+)\]\(([^)\s]+)\)$/);
     // The picture links to itself, so a phone reader can open it full size.
     if (img) return `<figure><a href="${esc(img[2])}"><img src="${esc(img[2])}" alt="${esc(img[1])}"${pngSize(img[2])}></a></figure>`;
@@ -44,7 +45,10 @@ function markdown(src) {
     if (block.startsWith("### ")) return `<h3>${inline(block.slice(4))}</h3>`;
     if (block.startsWith("## ")) return `<h2>${inline(block.slice(3))}</h2>`;
     if (block.startsWith("- ")) return `<ul>${block.split("\n").map((l) => `<li>${inline(l.replace(/^- /, ""))}</li>`).join("")}</ul>`;
-    if (/^1\. /.test(block)) return `<ol>${block.split("\n").map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
+    if (/^1\. /.test(block)) return `<ol>${block.split(/\n+(?=\d+\. )/).map((item) => {
+      const [first, ...more] = item.replace(/^\d+\. /, "").split(/\n{2,}/).map((t) => inline(t.trim().replace(/\s*\n\s*/g, " ")));
+      return `<li>${first}${more.map((t) => `<p>${t}</p>`).join("")}</li>`;
+    }).join("")}</ol>`;
     if (block.startsWith("> ")) return `<blockquote><p>${inline(block.replace(/^> ?/gm, "").replace(/\n/g, " "))}</p></blockquote>`;
     return `<p>${inline(block.replace(/\n/g, " "))}</p>`;
   }).join("\n");
@@ -367,8 +371,8 @@ if (posts.length) {
 <section class="band"><ul class="entries">${posts.map((p) => `<li lang="${p.lang}"><h2><a href="/journal/${p.slug}/">${esc(p.title)}</a>${p.draft ? ' <span class="pending">Draft</span>' : ""}</h2><p>${esc(p.summary)}</p></li>`).join("")}</ul></section>`,
   });
   for (const p of posts) page({
-    path: `/journal/${p.slug}/`, title: p.title, crumb: p.title, type: "article", description: p.summary, lang: p.lang, image: p.image, imageAlt: p.imageAlt, published: p.date,
-    ld: [{ "@type": "BlogPosting", headline: p.title, datePublished: p.date, dateModified: p.updated || p.date, image: abs(p.image || "/assets/og.png"), inLanguage: p.lang, description: p.summary, author: { "@id": abs("/#sanya") }, mainEntityOfPage: abs(`/journal/${p.slug}/`) }],
+    path: `/journal/${p.slug}/`, title: p.title, crumb: p.title, type: "article", description: p.description || p.summary, lang: p.lang, image: p.image, imageAlt: p.imageAlt, published: p.date,
+    ld: [{ "@type": "BlogPosting", headline: p.title, datePublished: p.date, dateModified: p.updated || p.date, image: abs(p.image || "/assets/og.png"), inLanguage: p.lang, description: p.description || p.summary, ...(p.tags ? { keywords: p.tags } : {}), author: { "@id": abs("/#sanya") }, mainEntityOfPage: abs(`/journal/${p.slug}/`) }],
     body: `<article class="prose">${head(p.title, p.summary)}<p class="date">${postDate(p)}${p.series ? ` · ${esc(p.series)}` : ""}</p>${p.html}</article>`,
   });
 }
