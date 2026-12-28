@@ -18,7 +18,11 @@
   "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
   "observability": { "enabled": true },
   // lets Cloudflare build a preview of each branch (`wrangler preview`); the live site does not use it
-  "previews": {}
+  // previews do not inherit the settings above, so the assistant's two are repeated here
+  "previews": {
+    "ai": { "binding": "AI" },
+    "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }]
+  }
 
   // Turn on before launch (see README, "Make the form deliver"):
   // ,"kv_namespaces": [{ "binding": "ENQUIRIES", "id": "<id from: npx wrangler kv namespace create ENQUIRIES>" }]
