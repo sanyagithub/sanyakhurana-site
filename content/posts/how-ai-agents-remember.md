@@ -64,7 +64,7 @@ When I design an agent for a software company now, I find myself asking two ques
 1. **What does this agent need to remember**, and in which of those three ways?
 2. **Which tools should it be allowed to reach for**, and when should it leave them alone?
 
-Next week: why many of the best AI products are built as systems, and the question I think every founder should ask before they ask for an agent.
+Next: why many of the best AI products are built as systems, and the question I think every founder should ask before they ask for an agent.
 
 ---
 
